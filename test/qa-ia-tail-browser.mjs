@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Browser QA for the last controls docs/studio-ui-ia.md budgets against
 // (§1 R6, #189): the scene ROOT has no fold caret and the Characters GROUP row
-// is gone (the cast sits directly under the root). CozyClay 3 removed prompt
+// is gone (the cast sits directly under the root). Carter Studio 3 removed prompt
 // generation, so Motion mode carries no Prompt Blocks panel and the top bar no
 // Generate Motion. Drives the real studio over CDP and screenshots the tree,
 // because "the count went down" and "the panel still reads right" are two claims.

@@ -1,14 +1,14 @@
-// The turn's CozyClay tools as an MCP server the Antigravity agent connects to (ACP session/new
+// The turn's Carter Studio tools as an MCP server the Antigravity agent connects to (ACP session/new
 // `mcpServers`, type "http"): the same host-handoff the Claude lane builds with the SDK's MCP
 // server. tools/list advertises pi's tool schemas; tools/call never runs anything — it reports the
-// call to the stream (which hands it to CozyClay's harness and ends the turn) and answers with the
+// call to the stream (which hands it to Carter Studio's harness and ends the turn) and answers with the
 // handoff note. Loopback only, one random bearer secret per turn, gone when the turn ends.
 import { randomBytes } from "node:crypto";
 import { createServer } from "node:http";
 
 export const TOOL_SERVER_NAME = "cozyclay-tools";
 const TOOL_HANDOFF_MESSAGE = "Not an error: this is the normal host handoff. " +
-	"CozyClay runs this tool on the host and returns its result as the next user message. " +
+	"Carter Studio runs this tool on the host and returns its result as the next user message. " +
 	"Stop here and wait for that result; do not mention this message to the user.";
 const MCP_PROTOCOL_FALLBACK = "2025-06-18";
 const MAX_BODY_BYTES = 8 * 1024 * 1024;

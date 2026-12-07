@@ -57,7 +57,7 @@ export default defineConfig({
 		// server's port — edits appear to do nothing, and no amount of reloading
 		// helps because the worker answers before the network does. Dev therefore
 		// serves a self-destructing worker: it unregisters itself, drops every
-		// CozyClay cache, and reloads the clients it was holding.
+		// Carter Studio cache, and reloads the clients it was holding.
 		{
 			name: "cozyclay-dev-kill-sw",
 			apply: "serve",

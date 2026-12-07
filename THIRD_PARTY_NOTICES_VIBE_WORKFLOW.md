@@ -1,11 +1,11 @@
 # Vibe-Workflow attribution
 
-CozyClay's standalone `/workflow/` editor includes a Vite-native adaptation of
+Carter Studio's standalone `/workflow/` editor includes a Vite-native adaptation of
 the node-based workflow builder from [SamurAIGPT/Vibe-Workflow](https://github.com/SamurAIGPT/Vibe-Workflow).
 
 The upstream project is licensed under the MIT License. The adaptation keeps
 the same core interaction model (ReactFlow canvas, node palette, connected
-prompt/image/video nodes) while using CozyClay's own Vite entry point and
+prompt/image/video nodes) while using Carter Studio's own Vite entry point and
 styling. It does not include upstream server code or Next.js-only modules.
 
 Copyright (c) SamurAIGPT and contributors.

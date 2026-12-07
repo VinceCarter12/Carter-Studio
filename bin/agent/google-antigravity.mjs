@@ -5,7 +5,7 @@
 // (anthropic-subscription.mjs): a normal pi provider whose `api.stream` never calls a Google
 // endpoint itself; google-antigravity-stream.mjs drives the binary.
 //
-// One difference from the Claude lane, on purpose: CozyClay holds no Google token. Sign-in runs
+// One difference from the Claude lane, on purpose: Carter Studio holds no Google token. Sign-in runs
 // inside the binary (it opens the browser, receives the callback, keeps the tokens in the OS
 // keyring). What pi stores for this provider is a marker that says "signed in through
 // antigravity-acp" with empty token fields; a turn asks the binary to authenticate and fails as a

@@ -1,12 +1,12 @@
 // take.json v0 of the physical motion bench (docs/qa/physics-bench.md): one file per run, the same shape for both
 // tools, and the landmarks the scorer reads from it.
 //   { version: 0, fps: 24, frames: F,
-//     rig: { name: "y-bot-tpose", bones: ["mixamorig:Hips", ...] },         // the 65 Y Bot bones, CozyClay rig order
+//     rig: { name: "y-bot-tpose", bones: ["mixamorig:Hips", ...] },         // the 65 Y Bot bones, Carter Studio rig order
 //     characters: { "char-a": { bones: [[m16 per bone] per frame] } },
 //     objects: { id: { shape, size, fixed, mass, parent, matrix: [m16 per frame] } },   // one entry: it never moves
 //     source: { tool: "cozyclay" | "blender", set, commit, model, effort, run } }
 // Every m16 is a row-major 4x4 world matrix in set axes (metres, +Y up, the character faces +Z). A bone matrix has
-// the CozyClay rig's bone frame (src/motion3/rigs/y-bot-tpose.json, the frames the motion compiler solves), so the
+// the Carter Studio rig's bone frame (src/motion3/rigs/y-bot-tpose.json, the frames the motion compiler solves), so the
 // Blender exporter maps its own bone frames onto these (blender/take_io.py). An object matrix sits at the body's
 // centre (a group: its root) with the set's axes as its rest axes, so a still object is a pure translation.
 // Landmarks are fixed points on bones, measured once on the rig at rest: the same code then reads both tools.

@@ -60,7 +60,7 @@ const markerPayload = JSON.stringify({
 	distribution: "npm",
 	package: "cozyclay",
 	version: packageMetadata.version,
-	repository: "HaD0Yun/CozyClay",
+	repository: "VinceCarter12/Carter-Studio",
 	content_sha256: computePackageDigest(packageRoot),
 });
 writeFileSync(join(packageRoot, "dist", "cozyclay-package.json"), JSON.stringify({
@@ -181,7 +181,7 @@ try {
 		stdio: ["ignore", "pipe", "pipe"], detached: process.platform !== "win32",
 	});
 	try {
-		await outputWatcher(source).waitFor(/CozyClay is running at/);
+		await outputWatcher(source).waitFor(/Carter Studio is running at/);
 		const sourceRuntime = JSON.parse((await (await fetch(`http://127.0.0.1:${sourcePort}/app/`)).text()).match(/window\.__COZYCLAY_RUNTIME__ = (\{.*?\});/)[1]);
 		assert.equal(sourceRuntime.telemetryEnabled, false, "a source checkout hands its page no telemetry");
 		assert.equal(sourceRuntime.installationId, null);
@@ -196,7 +196,7 @@ try {
 		for (const firstRun of [true, false]) {
 			const fresh = launch(await freePort(), ["--via", source], { XDG_CONFIG_HOME: config });
 			try {
-				const ready = await fresh.output.waitFor(/CozyClay is running at (http:\/\/[^\s]+)/);
+				const ready = await fresh.output.waitFor(/Carter Studio is running at (http:\/\/[^\s]+)/);
 				const html = await (await fetch(new URL("/app/", ready[1]))).text();
 				const runtime = JSON.parse(html.match(/window\.__COZYCLAY_RUNTIME__ = (\{.*?\});/)[1]);
 				assert.equal(runtime.firstLaunch, true, "the page is offered install:first_launch until it acknowledges");
@@ -226,7 +226,7 @@ try {
 	// A copied landing command answers the first-launch source without a TTY prompt (#466).
 	const first = launch(port, ["--via", "site"]);
 	try {
-		await first.output.waitFor(/CozyClay is running at/);
+		await first.output.waitFor(/Carter Studio is running at/);
 		const html = await (await fetch(`http://127.0.0.1:${port}/app/`)).text();
 		const match = html.match(/window\.__COZYCLAY_RUNTIME__ = (\{.*?\});/);
 		assert.ok(match, "the official package injects runtime telemetry configuration");
@@ -307,7 +307,7 @@ try {
 	const secondLivePort = await freePort();
 	const second = launch(secondPort, ["--via=private text"], { COZYCLAY_LIVE_PORT: String(secondLivePort) });
 	try {
-		await second.output.waitFor(/CozyClay is running at/);
+		await second.output.waitFor(/Carter Studio is running at/);
 		const html = await (await fetch(`http://127.0.0.1:${secondPort}/app/`)).text();
 		const match = html.match(/window\.__COZYCLAY_RUNTIME__ = (\{.*?\});/);
 		const runtime = JSON.parse(match[1]);
@@ -331,7 +331,7 @@ try {
 	for (const env of [{ DO_NOT_TRACK: "1" }, { COZYCLAY_TELEMETRY: "0" }]) {
 		const quiet = launch(await freePort(), [], { ...env, COZYCLAY_LIVE_PORT: String(await freePort()) });
 		try {
-			const ready = await quiet.output.waitFor(/CozyClay is running at (http:\/\/[^\s]+)/);
+			const ready = await quiet.output.waitFor(/Carter Studio is running at (http:\/\/[^\s]+)/);
 			const runtime = JSON.parse((await (await fetch(new URL("/app/", ready[1]))).text()).match(/window\.__COZYCLAY_RUNTIME__ = (\{.*?\});/)[1]);
 			assert.deepEqual([runtime.telemetryEnabled, runtime.installationId], [false, null], `${Object.keys(env)[0]} turns the page off`);
 			assert.deepEqual(await sentToSink(0), [], `${Object.keys(env)[0]}: the launcher sends nothing`);
@@ -345,7 +345,7 @@ try {
 	assert.match((await command("telemetry", "status")).output, /Telemetry: off \(unofficial package: digest mismatch\)/);
 	const forked = launch(await freePort(), [], { COZYCLAY_LIVE_PORT: String(await freePort()) });
 	try {
-		const ready = await forked.output.waitFor(/CozyClay is running at (http:\/\/[^\s]+)/);
+		const ready = await forked.output.waitFor(/Carter Studio is running at (http:\/\/[^\s]+)/);
 		const runtime = JSON.parse((await (await fetch(new URL("/app/", ready[1]))).text()).match(/window\.__COZYCLAY_RUNTIME__ = (\{.*?\});/)[1]);
 		assert.deepEqual([runtime.telemetryEnabled, runtime.installationId], [false, null], "a changed copy hands its page no telemetry");
 		assert.deepEqual(await sentToSink(0), [], "a changed copy's launcher sends nothing");

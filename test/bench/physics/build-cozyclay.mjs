@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Set -> CozyClay project document (docs/qa/physics-bench.md, PR 1): an Animation project with the set's objects and
+// Set -> Carter Studio project document (docs/qa/physics-bench.md, PR 1): an Animation project with the set's objects and
 // one Y Bot (castStyle rig), the shape the Studio opens through window.__cozyclayProject.open.
 //   node test/bench/physics/build-cozyclay.mjs <set id or task number> [--out file.cclayproject]
 // Object records sit on their base pivot (bottom centre, src/motion3/scene.js) and turn by Euler XYZ in degrees,

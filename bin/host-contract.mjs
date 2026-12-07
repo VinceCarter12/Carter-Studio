@@ -7,7 +7,7 @@
 //   --port <n> stay accepted (parseArgs in bin/cozyclay.mjs).
 // - Ready: with COZYCLAY_DESKTOP=1 the launcher prints one JSON line,
 //   {"cozyclay":"ready","url":...,"version":...,"contract":1,"capabilities":[...]},
-//   before the human "CozyClay is running at <url>" line, which stays word for
+//   before the human "Carter Studio is running at <url>" line, which stays word for
 //   word. A Studio whose human line comes with no JSON line before it predates
 //   the contract: treat it as contract 0.
 // - GET /__cozyclay/contract answers {contract, version, capabilities}
@@ -36,6 +36,6 @@ export function hostContract(version) {
 // missing, then the human lines.
 export function announceReady(url, version, { env = process.env, log = console.log } = {}) {
 	if (env.COZYCLAY_DESKTOP === "1") log(JSON.stringify({ cozyclay: "ready", url, ...hostContract(version) }));
-	log(`CozyClay is running at ${url}`);
+	log(`Carter Studio is running at ${url}`);
 	log("Use a Chromium-based browser — Safari and Firefox are not supported.");
 }

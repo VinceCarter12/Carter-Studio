@@ -3,7 +3,7 @@
 // TypeBox TSchema with typebox's `Type` builder. pi's Tool.parameters takes
 // it (a TSchema is JSON Schema), and the adapters check a tool call's
 // arguments against the same object with typebox's Value.Check
-// (pi-tools.mjs), so every CozyClay tool schema passes through this
+// (pi-tools.mjs), so every Carter Studio tool schema passes through this
 // converter before it reaches pi.
 //
 // Structural keywords (type, properties, items, oneOf, anyOf, allOf, const,

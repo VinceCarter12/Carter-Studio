@@ -1,9 +1,9 @@
 // Locating (and, on the user's sign-in click, fetching) Google's official antigravity-acp binary
-// for the google-antigravity lane. CozyClay never bundles it (its license is proprietary,
+// for the google-antigravity lane. Carter Studio never bundles it (its license is proprietary,
 // https://antigravity.google/terms): the archive comes from the ACP Registry's own entry
 // (https://github.com/agentclientprotocol/registry, served from cdn.agentclientprotocol.com), is
 // downloaded from dl.google.com as published, checked against the registry's sha256, unpacked
-// unmodified into CozyClay's cache, and run as-is — what Zed and JetBrains do with the same entry.
+// unmodified into Carter Studio's cache, and run as-is — what Zed and JetBrains do with the same entry.
 // Order: ANTIGRAVITY_ACP_EXECUTABLE (a binary the user installed), then the cached download.
 import { createHash } from "node:crypto";
 import { execFile } from "node:child_process";
@@ -89,7 +89,7 @@ export async function ensureAntigravityAcp({ env = process.env, platform = proce
 	const key = platformKey(platform, arch);
 	const target = targetOf(entry, key);
 	if (!target) throw Object.assign(new Error(`Google publishes no Antigravity agent for ${key}. Install it yourself and set ANTIGRAVITY_ACP_EXECUTABLE to its path.`), { code: "ANTIGRAVITY_UNSUPPORTED" });
-	if (!OFFICIAL_ARCHIVE.test(target.archive)) throw Object.assign(new Error("The registry named a download outside dl.google.com; CozyClay refuses it."), { code: "ANTIGRAVITY_INSTALL" });
+	if (!OFFICIAL_ARCHIVE.test(target.archive)) throw Object.assign(new Error("The registry named a download outside dl.google.com; Carter Studio refuses it."), { code: "ANTIGRAVITY_INSTALL" });
 	notify({ type: "progress", message: `Downloading Google's Antigravity agent ${entry.version} from dl.google.com…` });
 	const response = await fetch(target.archive);
 	if (!response.ok) throw Object.assign(new Error(`The Antigravity agent download failed (HTTP ${response.status}).`), { code: "ANTIGRAVITY_INSTALL" });

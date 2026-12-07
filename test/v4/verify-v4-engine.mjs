@@ -276,7 +276,7 @@ const v4Root = join(tmp, "v4");
 {
 	const listing = { providers: [{ id: "openai-codex", signedIn: true, authSource: "chatgpt", models: [{ id: "gpt-6-astra", key: "openai-codex/gpt-6-astra" }] }, { id: "cliproxy", label: "CLIProxyAPI", signedIn: true, authSource: "file", models: [] }], models: [{ id: "openai-codex/gpt-6-astra", key: "openai-codex/gpt-6-astra" }], roles: { byMain: {} } };
 	const listed = withV4Models(listing), provider = listed.providers.at(-1);
-	expect("6 withV4Models appends the v4 provider after the others", provider.id === "v4" && provider.label === "CozyClay v4 motion" && provider.models[0].key === V4_MODEL_KEY && provider.models[0].id === "claude-opus-5-5" && provider.models[0].defaultEffort === "high" && provider.models[0].efforts[0] === "high", JSON.stringify(provider));
+	expect("6 withV4Models appends the v4 provider after the others", provider.id === "v4" && provider.label === "Carter Studio v4 motion" && provider.models[0].key === V4_MODEL_KEY && provider.models[0].id === "claude-opus-5-5" && provider.models[0].defaultEffort === "high" && provider.models[0].efforts[0] === "high", JSON.stringify(provider));
 	expect("6 signedIn and authSource follow cliproxy", provider.signedIn === true && provider.authSource === "file");
 	expect("6 the flat list carries v4 then v4pi last; roles kept", listed.models.at(-2).id === V4_MODEL_KEY && listed.models.at(-1).id === "v4pi/claude-opus-5-5" && listed.models.length === 3 && listed.roles === listing.roles);
 	const signedOut = { ...listing, providers: listing.providers.map(p => (p.id === "cliproxy" ? { ...p, signedIn: false, authSource: null } : p)) };

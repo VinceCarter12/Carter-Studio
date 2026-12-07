@@ -63,7 +63,7 @@ expect("the demo plays one stored project and calls no model", demo.includes('co
 for (const file of ["cafe.jpg", "cafe.cclayproject"]) expect(`the demo's stored result is shipped: public/tutorial/${file}`, (() => { try { return readFileSync(new URL(`../public/tutorial/${file}`, import.meta.url)).length > 1000; } catch { return false; } })());
 const project = JSON.parse(readFileSync(new URL("../public/tutorial/cafe.cclayproject", import.meta.url), "utf8"));
 const tutorialScene = project.scenes?.scenes?.[0];
-expect("the stored project is a CozyClay project the Studio can open", project.app === "cozyclay" && project.kind === "project" && typeof project.version === "number");
+expect("the stored project is a Carter Studio project the Studio can open", project.app === "cozyclay" && project.kind === "project" && typeof project.version === "number");
 expect("its scene has the built objects, one person and that person's take", tutorialScene?.objects?.length > 0 && tutorialScene.objects.every((o) => typeof o.id === "string" && typeof o.renderer === "string") && tutorialScene.stage?.characters?.length === 1 && Boolean(tutorialScene.stage.characters[0].motionTake));
 // The language comes before the project: another language reloads the page, and a reload after the project exists
 // would resume it without the tutorial.

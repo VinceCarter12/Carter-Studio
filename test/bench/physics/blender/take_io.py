@@ -1,6 +1,6 @@
 # take.json <-> Blender for the physical motion bench (docs/qa/physics-bench.md, PR 2); see take.mjs for the format.
 # Set axes are +Y up with the character facing +Z; Blender is +Z up: A maps a Blender world point to set axes.
-# A take bone matrix uses the CozyClay rig's bone frame (src/motion3/rigs/y-bot-tpose.json). A Blender pose bone has
+# A take bone matrix uses the Carter Studio rig's bone frame (src/motion3/rigs/y-bot-tpose.json). A Blender pose bone has
 # its own frame (+Y along the bone) under an armature turned 90 deg about X and scaled 0.01 (the FBX import), so each
 # bone gets one constant correction C_b, measured at rest:
 #   M_set(t) = A @ W(t) @ P_b(t) @ C_b,   C_b = (A @ BASIS @ L_b)^-1 @ M_rest_b

@@ -1,4 +1,4 @@
-// Poser public API on CozyClay's own Y Bot rig JSON: createPoser().solve plumbing, rejection, handle sends, the
+// Poser public API on Carter Studio's own Y Bot rig JSON: createPoser().solve plumbing, rejection, handle sends, the
 // sends of one drag, read-back and the three.js-style local transforms. A stand-in network (the rest pose) answers,
 // so no model is needed; verify-poser-goldens.mjs covers the real network.
 import assert from "node:assert/strict";

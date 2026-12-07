@@ -87,7 +87,7 @@ const sceneDocument = {
 };
 const graph = {
 	version: 1,
-	nodes: [{ id: "scene-qa", type: "scene", position: { x: 120, y: 120 }, data: { label: "CozyClay Scene", sceneName: "CozyClay Scene", status: "idle", preview: "scene" } }],
+	nodes: [{ id: "scene-qa", type: "scene", position: { x: 120, y: 120 }, data: { label: "Carter Studio Scene", sceneName: "Carter Studio Scene", status: "idle", preview: "scene" } }],
 	edges: [],
 };
 

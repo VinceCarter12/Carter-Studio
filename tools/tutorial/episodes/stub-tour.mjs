@@ -5,7 +5,7 @@
 const OUTLINER = ".hierarchy-pane.v2-outliner";
 
 export default {
-	title: { ko: "CozyClay 둘러보기", en: "A tour of CozyClay" },
+	title: { ko: "Carter Studio 둘러보기", en: "A tour of Carter Studio" },
 	subtitle: { ko: "설치부터 편집기까지", en: "From install to the editor" },
 	firstChapter: 0,
 	chapters: [
@@ -20,7 +20,7 @@ export default {
 					narration: { ko: "터미널에서 npx cozyclay를 실행하세요.", en: "Run npx cozyclay in a terminal." },
 					terminal: { type: "npx cozyclay" },
 				},
-				{ id: "install-output", terminal: { print: ["[placeholder] installing CozyClay", "[placeholder] CozyClay is running at http://127.0.0.1:5180/app/", "[placeholder] opening your browser"] } },
+				{ id: "install-output", terminal: { print: ["[placeholder] installing Carter Studio", "[placeholder] Carter Studio is running at http://127.0.0.1:5180/app/", "[placeholder] opening your browser"] } },
 			],
 		},
 		{

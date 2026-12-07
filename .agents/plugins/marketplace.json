@@ -4,14 +4,14 @@
     "name": "HaD0Yun",
     "url": "https://github.com/HaD0Yun"
   },
-  "description": "Agent skills for CozyClay: block scenes, pose cast, frame cameras and cuts, and drive the studio over MCP.",
+  "description": "Agent skills for Carter Studio: block scenes, pose cast, frame cameras and cuts, and drive the studio over MCP.",
   "interface": {
-    "displayName": "CozyClay"
+    "displayName": "Carter Studio"
   },
   "plugins": [
     {
       "name": "cozyclay",
-      "description": "Browser previs and MCP control for CozyClay — stage, pose, shoot, and export reference for AI video.",
+      "description": "Browser previs and MCP control for Carter Studio — stage, pose, shoot, and export reference for AI video.",
       "source": {
         "source": "local",
         "path": "./plugins/cozyclay"

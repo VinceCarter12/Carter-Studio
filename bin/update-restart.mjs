@@ -20,7 +20,7 @@ import { globalLauncherPath } from "./update-install.mjs";
 export const BIND_TIMEOUT_MS = 30_000;
 const HUB_CLOSE_MS = 3000;
 const PROBE_MS = 150;
-export const RESTART_FALLBACK = "cozyclay: the updated CozyClay did not start. Quit any CozyClay still running, then run `cclay` again.";
+export const RESTART_FALLBACK = "cozyclay: the updated Carter Studio did not start. Quit any Carter Studio still running, then run `cclay` again.";
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 

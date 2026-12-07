@@ -127,7 +127,7 @@ const scene = {
 		stage: { characters: [{ id: "char-a", model: "y-bot-tpose", x: 0, z: 0, rot: 0, hidden: false, pose: null, subject: "PRIVATE_SUBJECT_272" }], hasCharSheet: false, shotAspect: "16:9" },
 	}],
 };
-const graph = { version: 1, nodes: [{ id: "qa-scene", type: "scene", position: { x: 40, y: 40 }, data: { label: "CozyClay Scene", sceneName: "CozyClay Scene", status: "idle", preview: "scene" } }], edges: [] };
+const graph = { version: 1, nodes: [{ id: "qa-scene", type: "scene", position: { x: 40, y: 40 }, data: { label: "Carter Studio Scene", sceneName: "Carter Studio Scene", status: "idle", preview: "scene" } }], edges: [] };
 
 // Runs in every same-origin document, including Workflow's actual iframe.
 function installBrowserFixture(sceneDocument, workflowGraph, deadline, scenesKey) {

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Experiment: a Smart Primitive played the upstream way on a CozyClay block. The SOMA target windows of one sequence
+// Experiment: a Smart Primitive played the upstream way on a Carter Studio block. The SOMA target windows of one sequence
 // (default jump_0_75m NoHandsJump: Entry -> Action -> Exit, 4 poses each with the document's early / token settings) are
 // aligned so the Action hips sit over the block's crossing point and the clip's travel runs across the block. The chain
 // starts from the Y Bot standing at the clip's start spot, ends with a standing stop past the Exit, the next context is

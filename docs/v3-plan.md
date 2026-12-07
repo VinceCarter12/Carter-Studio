@@ -1,10 +1,10 @@
-# CozyClay 3.0.0: ARDY/Kimodo 제거, 에이전트가 수학으로 모션을 계산
+# Carter Studio 3.0.0: ARDY/Kimodo 제거, 에이전트가 수학으로 모션을 계산
 
 ## Context
 
 - 앞선 실험에서 결과가 좋았던 방식: 에이전트가 키 포즈를 수식(FK/IK)으로 직접 계산 → 모든 프레임을 굽기 → 작업 전용 QA → 몇 초 단위로 반복 수정. 하차, 걷기, 흡연 730프레임을 QA 0건으로 만들었다.
-- CozyClay 2.x는 몸 동작을 Kimodo(ARDY)에 맡긴다. 제약(핀, 경로점)이 지켜지지 않는다(#772). 에이전트가 프레임별 좌표를 볼 수 없다. 메시지당 생성은 1회뿐이다. verify는 시트, 문, 손 소품 접촉을 측정하지 못한다.
-- 목표: 2.x main과 분리된 저장소에서 CozyClay 3.0.0을 만든다. ARDY를 전부 들어내고, 브라우저 안의 결정적 "모션 컴파일러 + QA" 위에서 에이전트가 반복 작업하게 한다.
+- Carter Studio 2.x는 몸 동작을 Kimodo(ARDY)에 맡긴다. 제약(핀, 경로점)이 지켜지지 않는다(#772). 에이전트가 프레임별 좌표를 볼 수 없다. 메시지당 생성은 1회뿐이다. verify는 시트, 문, 손 소품 접촉을 측정하지 못한다.
+- 목표: 2.x main과 분리된 저장소에서 Carter Studio 3.0.0을 만든다. ARDY를 전부 들어내고, 브라우저 안의 결정적 "모션 컴파일러 + QA" 위에서 에이전트가 반복 작업하게 한다.
 
 ## 확정된 결정
 
@@ -25,7 +25,7 @@ flowchart LR
 
 ### P0 저장소 분리
 - GitHub에 비공개 저장소 `HaD0Yun/cozyclay3`를 만든다. 공개 저장소의 fork는 비공개로 만들 수 없어서 새 저장소에 미러링한다.
-- `NomaDamas/CozyClay` origin/main `13e3a931`에서 미러링한다. 로컬 경로는 `~/CozyClay3`이다.
+- `VinceCarter12/Carter-Studio` origin/main `13e3a931`에서 미러링한다. 로컬 경로는 `~/CozyClay3`이다.
 - `upstream`(NomaDamas) 원격은 fetch만 허용한다: `git remote set-url --push upstream DISABLED`.
 - 버전을 `3.0.0-alpha.0`으로 올리고, `CLAUDE.md`에 v3 규칙(별도 저장소, upstream push 금지)을 적는다.
 - 기존 `~/CozyClay`(커밋 안 된 변경 13개)와 main은 건드리지 않는다.

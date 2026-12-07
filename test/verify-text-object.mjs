@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // A text record: words in one object (a sign, a logo on a truck's side), sized by
-// the words themselves. Session 9240db36 built "CozyClay" from 76 thin cubes
+// the words themselves. Session 9240db36 built "Carter Studio" from 76 thin cubes
 // because there was no such object; the agent now writes it with one object.add.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -49,10 +49,10 @@ await check("the measured box uses the bundled typeface's own advances and exten
 });
 
 await check("a text is creatable, and its box is measured from the words", () => {
-	const text = createSceneObject("text", [], { x: 1, z: 2 }, { value: "CozyClay", size: 0.4 });
+	const text = createSceneObject("text", [], { x: 1, z: 2 }, { value: "Carter Studio", size: 0.4 });
 	assert.equal(text.renderer, "text");
-	assert.deepEqual(text.text, { value: "CozyClay", size: 0.4, depth: 0, align: "center" });
-	assert.ok(near(text.footprint.width, advance("CozyClay") * 0.4), `${text.footprint.width}`);
+	assert.deepEqual(text.text, { value: "Carter Studio", size: 0.4, depth: 0, align: "center" });
+	assert.ok(near(text.footprint.width, advance("Carter Studio") * 0.4), `${text.footprint.width}`);
 	assert.equal(text.footprint.depth, TEXT_FLAT_DEPTH);
 	assert.ok(near(text.height, ((TEXT_FONT.ascent + TEXT_FONT.descent) / TEXT_FONT.resolution) * 0.4));
 	assert.ok(OBJECT_MENU_ENTRIES.some((entry) => entry.kind === "text"), "the create menu and the agent's catalogue list it");
@@ -75,11 +75,11 @@ await check("the words are repaired: clamps, lines, blanks and unknown fields", 
 	const right = textLayout(normalizeText({ value: "AB\nA", size: 1, align: "right" }));
 	assert.ok(near(right.rows[1].x + right.rows[1].width, right.width / 2));
 	// Hangul has no solid glyphs in the bundled typeface: it stays flat, with a box all the same
-	const korean = createSceneObject("text", [], {}, { value: "코지클레이", size: 0.5, depth: 0.05 });
+	const korean = createSceneObject("text", [], {}, { value: "카터 스튜디오", size: 0.5, depth: 0.05 });
 	assert.ok(korean.footprint.width > 2, `${korean.footprint.width}`);
 	assert.equal(textIsSolid(korean.text), false);
-	assert.equal(textIsSolid(normalizeText({ value: "CozyClay!", depth: 0.05 })), true);
-	assert.equal(textIsSolid(normalizeText({ value: "CozyClay!", depth: 0 })), false);
+	assert.equal(textIsSolid(normalizeText({ value: "Carter Studio!", depth: 0.05 })), true);
+	assert.equal(textIsSolid(normalizeText({ value: "Carter Studio!", depth: 0 })), false);
 });
 
 await check("a text survives the scene document round trip and re-measures on update", () => {
@@ -101,16 +101,16 @@ await check("a text survives the scene document round trip and re-measures on up
 await check("the agent writes words with one object.add, and edits them with object.set (one undo each)", () => {
 	const f = objectsFixture([]);
 	try {
-		const receipt = ok(f.run("object.add", { kind: "text", name: "Logo", text: { value: "CozyClay", size: 0.5 }, placement: { x: 1.2, y: 1.4, z: -2, rot: 90 } }, "agent"));
+		const receipt = ok(f.run("object.add", { kind: "text", name: "Logo", text: { value: "Carter Studio", size: 0.5 }, placement: { x: 1.2, y: 1.4, z: -2, rot: 90 } }, "agent"));
 		const id = receipt.affectedIds[0];
 		const row = f.objects.read().find((entry) => entry.id === id);
 		assert.equal(row.renderer, "text");
-		assert.equal(row.text.value, "CozyClay");
+		assert.equal(row.text.value, "Carter Studio");
 		assert.ok(near(row.x, 1.2) && near(row.y, 1.4) && near(row.z, -2) && near(row.rot, 90));
-		assert.ok(near(row.footprint.width, advance("CozyClay") * 0.5));
-		const set = ok(f.run("object.set", { ops: [{ id, set: { text: { value: "CozyClay 3", depth: 0.05 } } }] }, "agent"));
+		assert.ok(near(row.footprint.width, advance("Carter Studio") * 0.5));
+		const set = ok(f.run("object.set", { ops: [{ id, set: { text: { value: "Carter Studio 3", depth: 0.05 } } }] }, "agent"));
 		const after = f.objects.read().find((entry) => entry.id === id);
-		assert.equal(after.text.value, "CozyClay 3");
+		assert.equal(after.text.value, "Carter Studio 3");
 		assert.equal(after.text.size, 0.5);
 		assert.ok(after.footprint.width > row.footprint.width);
 		assert.equal(after.footprint.depth, 0.05);

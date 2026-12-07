@@ -267,7 +267,7 @@ assert.deepEqual(parsedV3.project.assets.map((asset) => asset.id).sort(), v3Reso
 const v4IgnoresTopLevel = readProjectDocument(JSON.stringify({ ...assetDocument, resources: { assets: [], motions: [] }, assets: assetDocument.resources.assets }));
 assert.deepEqual(v4IgnoresTopLevel.project.assets, [], "a v4 document reads images from resources only");
 
-// --- CozyClay 3: a take travels as its spec, never as embedded clip bytes --
+// --- Carter Studio 3: a take travels as its spec, never as embedded clip bytes --
 {
 	const legacy = readProjectDocument(JSON.stringify({ ...doc, resources: { ...doc.resources, motions: [{ motionId: "a".repeat(64), encoding: "base64", data: "AAAA", bytes: 3 }] } }));
 	assert.equal(legacy.ok, true, "a 2.x file with embedded motions still opens");

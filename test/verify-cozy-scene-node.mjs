@@ -21,7 +21,7 @@ import {
 const componentSource = readFileSync(new URL("../src/workflow/CozySceneNode.jsx", import.meta.url), "utf8");
 const previewStyle = readFileSync(new URL("../src/workflow/cozy-scene-node.css", import.meta.url), "utf8");
 assert.match(componentSource, /app\/\?embed=playview/);
-assert.match(componentSource, /CozyClay Studio PlayView preview/);
+assert.match(componentSource, /Carter Studio PlayView preview/);
 assert.match(componentSource, /publishScenePlayback/);
 assert.match(componentSource, /window\.setTimeout/);
 assert.match(previewStyle, /cozy-scene-live-frame/);
@@ -44,7 +44,7 @@ assert.match(componentSource, /cozy-scene-hint/);
 
 const defaults = normalizeCozySceneData({ sceneName: 42, frame: "bad", controls: { camera: { yaw: "35" } } });
 assert.equal(defaults.type, COZY_SCENE_NODE_TYPE);
-assert.equal(defaults.sceneName, "CozyClay Scene");
+assert.equal(defaults.sceneName, "Carter Studio Scene");
 assert.equal(defaults.frame, 0);
 assert.equal(defaults.controls.camera.yaw, 35);
 assert.deepEqual(nextSceneFrame({ frame: 0, frameCount: 3, controls: { playing: true } }), { frame: 1, playing: true });

@@ -3,7 +3,7 @@
 //   node --env-file=<cliproxy env> tools/lowvis/pi/try.mjs [--viewer 5199] [--live 5399] [--no-direct] [--figure cube]
 // tools/dev-full.mjs: the dev server on --viewer with the Studio's agent sidecar and its live hub on --live, so this
 // Studio never joins the hub of another Studio on the default port. The sidecar keeps its sessions and sign-ins in a
-// folder of its own (COZYCLAY_CONFIG_DIR, default lowvis-out/studio-config), not in the user's CozyClay config.
+// folder of its own (COZYCLAY_CONFIG_DIR, default lowvis-out/studio-config), not in the user's Carter Studio config.
 // The direct key of the motion writer is listed in the model picker (COZYCLAY_MOTION_DIRECT=on) unless --no-direct.
 // Uses a Studio that already answers on --viewer instead of starting one.
 import { spawn } from "node:child_process";

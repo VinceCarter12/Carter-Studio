@@ -1,5 +1,5 @@
 // What each tool's agent did in one run (docs/qa/physics-bench.md, PR 4): tool calls, failed calls, retries, result
-// checks, and banned-tool use (plan 1.2). CozyClay: the Studio Agent's session JSONL files (main session and every
+// checks, and banned-tool use (plan 1.2). Carter Studio: the Studio Agent's session JSONL files (main session and every
 // task session it dispatched) plus the take it installed. Blender: Claude Code's stream-json output.
 import { existsSync, readFileSync } from "node:fs";
 
@@ -18,7 +18,7 @@ const lines = file => (existsSync(file) ? readFileSync(file, "utf8").split("\n")
 const textOf = content => (Array.isArray(content) ? content.map(c => c.text ?? "").join("") : String(content ?? ""));
 const CHECK = /verify|capture|screenshot|render|contact|frame_shot|thumbnail/i;
 
-/** Banned skills or MotionBricks in a CozyClay spec (the installed one, or one inside a tool call). */
+/** Banned skills or MotionBricks in a Carter Studio spec (the installed one, or one inside a tool call). */
 function specBans(spec, where) {
 	const out = [];
 	for (const u of spec?.use ?? []) if (BANNED_SKILLS.includes(u?.skill)) out.push({ rule: `skill ${u.skill}`, where });

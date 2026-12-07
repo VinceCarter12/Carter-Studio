@@ -26,7 +26,7 @@ const KINDS = new Set(["global", "npx", "clone"]);
 const STATUSES = new Set(["latest", "outdated", "unknown"]);
 const PHASES = new Set(["idle", "updating", "restart_needed", "failed"]);
 const ERROR_CLASSES = new Set(["permission", "network", "node_version", "npm_missing", "other"]);
-const NOTES_PREFIX = "https://github.com/HaD0Yun/CozyClay/releases/tag/v";
+const NOTES_PREFIX = "https://github.com/VinceCarter12/Carter-Studio/releases/tag/v";
 const RESTART_COMMAND = "cclay";
 
 /** True on a page the npm launcher served (it injects window.__COZYCLAY_RUNTIME__). */

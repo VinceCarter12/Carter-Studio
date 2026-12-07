@@ -3,13 +3,13 @@ const CACHE_PREFIX = "cozyclay-pwa-";
 // here, so a client on an older cache keeps serving the previous favicon from
 // disk no matter what the server sends.
 // v3: app shell moved from "/" to "/app/".
-// v4: icons redrawn from the CozyClay mark.
+// v4: icons redrawn from the Carter Studio mark.
 // v5: tab icons cut to a circle so they stop reading as a sticker.
 // v6: Google-sized frog set — 192 PNG first, ico frames 48/96/192.
 // v6 also: hosted demo and ticket pages are network-only; never freeze queue state.
 // v7: force-refresh the asset cache — v6 clients were holding a stale app shell
 // (the html-flex crash-screen regression) and never re-fetching it.
-// v8: CozyClay 3 drops the shipped walk clip (motion is compiled in the studio).
+// v8: Carter Studio 3 drops the shipped walk clip (motion is compiled in the studio).
 // v9: start-screen template thumbnails (public/thumbs, tools/render-start-thumbs.mjs).
 // v10: the City Block starter and its thumbnails are removed.
 // v11: the rig character model is made in the page; its two model files are gone.

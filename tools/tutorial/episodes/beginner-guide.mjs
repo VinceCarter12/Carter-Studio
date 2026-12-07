@@ -10,7 +10,7 @@ import camera from "./beginner-guide/05-camera.mjs";
 import exportChapter from "./beginner-guide/06-export.mjs";
 
 export default {
-	title: { ko: "CozyClay 초심자 가이드", en: "CozyClay beginner guide" },
+	title: { ko: "Carter Studio 초심자 가이드", en: "Carter Studio beginner guide" },
 	subtitle: { ko: "설치부터 첫 키프레임 팩 내보내기까지 · 7개 챕터", en: "From install to your first keyframe pack · 7 chapters" },
 	firstChapter: 0,
 	chapters: [install, start, layout, stage, motion, camera, exportChapter],

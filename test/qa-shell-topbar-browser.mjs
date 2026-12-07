@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Browser QA for issue #523: the 2a top bar (40px), File/Edit/Window/Help,
-// and the floating status capsule that carries export progress. CozyClay 3
+// and the floating status capsule that carries export progress. Carter Studio 3
 // removed Generate Motion, so the top bar holds menu triggers only.
 // Exports are exercised end to end: File › Export
 // and ⌘E hand a real zip to the browser download manager.
@@ -247,7 +247,7 @@ expect("Window › Agent toggles the agent pane", await waitFor(`document.queryS
 await click("[data-testid=menu-agent]");
 await click("[data-testid=menu-help]");
 await waitFor("!!document.querySelector('.menubar-menu[data-menu=help]')");
-expect("Help holds Keyboard shortcuts, About", (await evaluate("[...document.querySelectorAll('.menubar-menu[data-menu=help] [role=menuitem]')].map((i) => i.textContent).join('|')")) === "Keyboard shortcuts|About Cozy Clay");
+expect("Help holds Keyboard shortcuts, About", (await evaluate("[...document.querySelectorAll('.menubar-menu[data-menu=help] [role=menuitem]')].map((i) => i.textContent).join('|')")) === "Keyboard shortcuts|About Carter Studio");
 await click(".menubar-menu[data-menu=help] [role=menuitem]:nth-child(1)");
 expect("Keyboard shortcuts opens its dialog", await waitFor("!!document.querySelector('.menubar-dialog[data-dialog=shortcuts]')").catch(() => false));
 await screenshot("task-9-shortcuts.png");

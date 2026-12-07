@@ -194,7 +194,7 @@ try {
 	await waitFor(`${view("update-chip")} === 'restart_needed'`, "the restart chip", 15_000);
 	const restart = await text("[data-testid=update-dialog]");
 	console.log(`RESTART ${restart}`);
-	assert.match(restart, /Restart now, or quit CozyClay in the terminal \(Ctrl\+C\) and run `cclay` again/);
+	assert.match(restart, /Restart now, or quit Carter Studio in the terminal \(Ctrl\+C\) and run `cclay` again/);
 	await waitFor("document.querySelector('[data-testid=update-restart]')?.disabled === false", "Restart now enabled", 5000);
 	await shot("05-restart-needed");
 	assert.deepEqual(readFileSync(join(temp, "npm.log"), "utf8").trim().split("\n").map((line) => JSON.parse(line)), [["install", "-g", "cozyclay@3.9.9", "--engine-strict"]], "one pinned install");

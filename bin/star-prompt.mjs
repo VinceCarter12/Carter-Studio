@@ -12,7 +12,7 @@ import { execFile } from "node:child_process";
 import { createInterface } from "node:readline";
 import { openBrowser } from "./open-browser.mjs";
 
-const REPO = "HaD0Yun/CozyClay";
+const REPO = "VinceCarter12/Carter-Studio";
 const REPO_URL = `https://github.com/${REPO}`;
 const STARRED_PATH = `/user/starred/${REPO}`;
 const ANSWER_TIMEOUT_MS = 12_000;
@@ -99,7 +99,7 @@ export async function maybeAskForStar(opts, {
 	const tally = count === null ? "" : ` (${count} so far)`;
 
 	if (viaGh) {
-		const answer = await ask(`\nWas CozyClay any good? A star helps people find it${tally}. Star ${REPO} with your gh account? [y/N] `);
+		const answer = await ask(`\nWas Carter Studio any good? A star helps people find it${tally}. Star ${REPO} with your gh account? [y/N] `);
 		if (!/^y(es)?$/i.test(answer.trim())) {
 			log(`No problem. ${REPO_URL} if you change your mind.`);
 			return;
@@ -114,7 +114,7 @@ export async function maybeAskForStar(opts, {
 		return;
 	}
 
-	const answer = await ask(`\nWas CozyClay any good? A star helps people find it${tally}. Open GitHub? [Y/n] `);
+	const answer = await ask(`\nWas Carter Studio any good? A star helps people find it${tally}. Open GitHub? [Y/n] `);
 	if (/^(y|yes|)$/i.test(answer.trim())) {
 		open(REPO_URL);
 		log("Thanks. Opening the repo.");

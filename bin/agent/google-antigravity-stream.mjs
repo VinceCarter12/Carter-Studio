@@ -1,9 +1,9 @@
 // The google-antigravity lane's stream body, the counterpart of anthropic-subscription-stream.mjs:
 // starts Google's official antigravity-acp over ACP, signs in with the binary's own Google login
-// (silent when it already holds one), opens a session with every built-in tool off and CozyClay's
+// (silent when it already holds one), opens a session with every built-in tool off and Carter Studio's
 // tools on a loopback MCP server (acp-tool-bridge.mjs), replays pi's history as one prompt
 // (anthropic-subscription-prompt.mjs) and maps session/update back to pi events. A tool call ends
-// the turn as toolUse: CozyClay's harness runs it and the result arrives with the next prompt.
+// the turn as toolUse: Carter Studio's harness runs it and the result arrives with the next prompt.
 // No Google token ever passes through here.
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -35,7 +35,7 @@ export function pickModelId(ids, modelId, reasoning) {
 }
 
 function permissionAnswer(params, knownTools) {
-	// Built-ins are all off, so a permission request should only ever be for a CozyClay tool, whose
+	// Built-ins are all off, so a permission request should only ever be for a Carter Studio tool, whose
 	// call only reaches the bridge (which runs nothing). Anything else is refused.
 	const options = Array.isArray(params?.options) ? params.options : [];
 	const text = JSON.stringify(params?.toolCall ?? {});

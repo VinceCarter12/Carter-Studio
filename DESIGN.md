@@ -1,4 +1,4 @@
-# CozyClay Studio Design Contract
+# Carter Studio Studio Design Contract
 
 ## 0. Research Log
 
@@ -11,7 +11,7 @@
 
 ## 1. Direction
 
-CozyClay is a dense production tool, not a dashboard. Controls stay compact,
+Carter Studio is a dense production tool, not a dashboard. Controls stay compact,
 technical, and close to the timeline state they change.
 
 ## 2. Color and surface tokens

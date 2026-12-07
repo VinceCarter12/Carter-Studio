@@ -1,6 +1,6 @@
 {
   "name": "cozyclay",
-  "description": "CozyClay agent skills for Claude Code: browser previs and MCP-driven studio control.",
+  "description": "Carter Studio agent skills for Claude Code: browser previs and MCP-driven studio control.",
   "owner": {
     "name": "HaD0Yun",
     "url": "https://github.com/HaD0Yun"
@@ -8,9 +8,9 @@
   "plugins": [
     {
       "name": "cozyclay",
-      "displayName": "CozyClay",
+      "displayName": "Carter Studio",
       "source": "./plugins/cozyclay",
-      "description": "Block scenes, pose characters, author cameras and cuts, and drive CozyClay over MCP from a coding agent.",
+      "description": "Block scenes, pose characters, author cameras and cuts, and drive Carter Studio over MCP from a coding agent.",
       "category": "productivity",
       "keywords": [
         "cozyclay",

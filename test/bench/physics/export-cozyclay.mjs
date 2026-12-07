@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// CozyClay project document -> take.json (docs/qa/physics-bench.md, PR 2). The harness exports, never the agent:
+// Carter Studio project document -> take.json (docs/qa/physics-bench.md, PR 2). The harness exports, never the agent:
 // it saves the Studio's document (window.__cozyclayProject.export) and this compiles char-a's installed spec again
 // in Node with the same compileSpec and motionScene the Studio runs (as test/bench/motion-track.mjs does). The
 // compile's per-frame world bone frames (out.frames[i].s.P, .R) are the take; scene bodies are their boxes at their

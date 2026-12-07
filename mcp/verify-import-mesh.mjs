@@ -124,7 +124,7 @@ try {
 setLiveHub(null);
 const offline = await importMesh.handler({ path: glbPath });
 assert.equal(offline.isError, true);
-assert.match(offline.content?.[0]?.text ?? "", /import_mesh requires a connected CozyClay editor/i);
+assert.match(offline.content?.[0]?.text ?? "", /import_mesh requires a connected Carter Studio editor/i);
 setLiveHub(hub);
 
 commands.length = 0;

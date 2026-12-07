@@ -1203,7 +1203,7 @@ ORDER BY calls DESC
 
 # Builder telemetry (issue #466)
 
-Seven questions a CozyClay builder asks every week, and the event that answers
+Seven questions a Carter Studio builder asks every week, and the event that answers
 each one. Weeks are Monday to Sunday in Asia/Seoul; PostHog stores UTC, so bound
 with `toDateTime('…', 'Asia/Seoul')`. Split `distribution` (npm vs hosted) in
 every table, and exclude `internal_qa = true` with `JSONExtractRaw(properties, 'internal_qa') != 'true'`. Only versions that ship this
@@ -2372,7 +2372,7 @@ Builds before this release have no rows (**unknown, not 0**).
 | `agent:model_changed` | `provider`, `after_failure` (bool) | The model list. 10 per session |
 | `agent:connect_tested` | `provider`, `result` (`ok`, `key_rejected`, `unreachable`, `model_not_found`, `rate_limited`, `timeout`, `other`) | The automatic test after a key or address login finishes, a model picked for a key/address provider, or Test connection on a connected row. 20 per session |
 
-`provider` is one of the ten providers CozyClay configures itself
+`provider` is one of the ten providers Carter Studio configures itself
 (`bin/agent/providers.mjs` `PROVIDERS`) or `other`. The login list offers
 pi's whole catalogue (45 providers measured at this release), so most rows
 of a long tail read `other`.

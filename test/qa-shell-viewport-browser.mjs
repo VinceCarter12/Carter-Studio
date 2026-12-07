@@ -2,7 +2,7 @@
 // Browser QA for issue #524: the viewport overlays. Drives the real studio
 // through CDP: the mode toolbar in every mode, "+ Add" › Cube, the camera
 // preview inset, the speed readout, the 1280px layout and the project-mode
-// gating (#650). CozyClay 3 dropped the v2 pixel spec (32 px amber toolbar
+// gating (#650). Carter Studio 3 dropped the v2 pixel spec (32 px amber toolbar
 // with W/E/R and a value group inside it); the glass shell's toolbar is 40 px
 // and carries the mode keys only. Motion comes from motion.compile, so there is
 // no top-bar Generate and no + Block control to look for.
@@ -232,7 +232,7 @@ await waitFor("document.querySelector('.app')?.dataset.workflowMode === 'scene'"
 save("task-10-1280", await capture());
 
 // The shell in the light and the dark theme: mode tabs 1 2 3 4 5, no project
-// mode badge, no top-bar Generate in CozyClay 3, and key 4 enters Motion.
+// mode badge, no top-bar Generate in Carter Studio 3, and key 4 enters Motion.
 const nextFrame = () => evaluate("new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))");
 const openShellProject = async (theme) => {
 	await send("Page.navigate", { url: `${origin}/favicon.ico` });

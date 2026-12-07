@@ -18,7 +18,7 @@
 import { installKindFromTelemetry, updateCommandOf } from "./update-kind.mjs";
 
 const VERSION = /^\d+\.\d+\.\d+$/;
-const NOTES_URL = "https://github.com/HaD0Yun/CozyClay/releases/tag/v";
+const NOTES_URL = "https://github.com/VinceCarter12/Carter-Studio/releases/tag/v";
 
 function sendJson(res, status, body, headers = {}) {
 	res.writeHead(status, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers });

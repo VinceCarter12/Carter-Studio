@@ -1,6 +1,6 @@
 // ACP session/update → pi assistant-message events for the google-antigravity lane, the
 // counterpart of anthropic-subscription-events.mjs. Text and thought chunks stream as pi text /
-// thinking blocks; CozyClay tool calls arrive from the MCP bridge (acp-tool-bridge.mjs), whose
+// thinking blocks; Carter Studio tool calls arrive from the MCP bridge (acp-tool-bridge.mjs), whose
 // arguments are the ones the agent actually sent, and become pi toolCall blocks.
 import { randomUUID } from "node:crypto";
 
@@ -34,7 +34,7 @@ export function createAcpEventMapper({ output, stream }) {
 			else if (kind === "agent_thought_chunk" && update.content?.type === "text") append("thinking", update.content.text);
 			else if (kind === "usage_update") applyUsage(output, update);
 		},
-		/** A CozyClay tool call the agent made through the bridge. */
+		/** A Carter Studio tool call the agent made through the bridge. */
 		toolCall({ name, arguments: args }) {
 			close();
 			const block = { type: "toolCall", id: `toolu_agy_${randomUUID().replaceAll("-", "")}`, name, arguments: args ?? {} };

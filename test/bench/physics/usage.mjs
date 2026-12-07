@@ -2,8 +2,8 @@
 // PR 4), so tokens, price and model time come from one source for both sides. A run's requests are the ones from
 // this machine (127.0.0.1) whose user agent is that tool's agent (the Studio Agent: "pi/", Claude Code: "claude-cli/")
 // and that ended inside the run's window. Blender runs one at a time, so the window and the user agent tell its runs
-// apart. CozyClay runs may overlap (run.mjs --lanes), and the proxy's session_id is not the agent's session id, so
-// usageOfSessions reads each run's own session logs instead: on the 30 v1 CozyClay runs they gave the proxy's requests
+// apart. Carter Studio runs may overlap (run.mjs --lanes), and the proxy's session_id is not the agent's session id, so
+// usageOfSessions reads each run's own session logs instead: on the 30 v1 Carter Studio runs they gave the proxy's requests
 // and every token field exactly, and its model time within 0.3%.
 import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";

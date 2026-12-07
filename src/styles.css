@@ -41,7 +41,7 @@
 }
 
 @layer legacy {
-/* Cozy Clay uses one neutral grotesk family across its editing surfaces.
+/* Carter Studio uses one neutral grotesk family across its editing surfaces.
    Monospace is reserved for coordinates, frame values and machine status. */
 
 :root {
@@ -4635,7 +4635,7 @@ input[type=range]::-moz-range-thumb {
 	}
 }
 
-/* -------------------------------------------------- Cozy Clay lightbox ---- */
+/* -------------------------------------------------- Carter Studio lightbox ---- */
 /* Visual-only theme layer. Layout dimensions and interaction geometry stay
    untouched so the production workflow remains familiar. */
 
@@ -5148,7 +5148,7 @@ input[type=range]::-moz-range-thumb {
 	width: 2px;
 }
 
-/* ----------------------------------------------- Cozy Clay typography ---- */
+/* ----------------------------------------------- Carter Studio typography ---- */
 
 .hierarchy-heading strong,
 .inspector-heading strong {
@@ -5713,7 +5713,7 @@ input[type=range]::-moz-range-thumb {
    a bottom window (Timeline), and the view-mode toggle as
    a scene-view overlay — Unity's default editor arrangement
    (docs/unity-reference.md §8). Structure only: every colour rides the
-   existing theme tokens so the Cozy Clay lightbox palette stays untouched. */
+   existing theme tokens so the Carter Studio lightbox palette stays untouched. */
 
 .panel.hierarchy-left {
 	flex: none;

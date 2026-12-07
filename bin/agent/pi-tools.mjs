@@ -122,7 +122,7 @@ function refusedByPi(name, parameters, args) {
 }
 
 /**
- * Convert CozyClay's handler catalogue into pi AgentTools; ready AgentTools pass through unchanged.
+ * Convert Carter Studio's handler catalogue into pi AgentTools; ready AgentTools pass through unchanged.
  * plain: a surface whose tools are not the Studio's (the Workflow agent) keeps its errors as they were, "<CODE>:
  * <message>" and pi's own wording of a schema failure, without the Studio refusal form.
  */

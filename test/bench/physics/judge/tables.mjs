@@ -45,7 +45,7 @@ for (const set of loadSets()) {
 	for (const [k, m] of Object.entries(marks)) if (wins[k][m] != null) wins[k][m]++;
 	lines.push(`| ${set.task} | ${set.title.en} | ${done(c)}/${c.length} · ${done(b)}/${b.length} | ${f1(t[0])} · ${f1(t[1])} | ${f2(cost[0])} · ${f2(cost[1])} | ${fail[0] ?? "-"} · ${fail[1] ?? "-"} | ${f1(sp[0])} · ${f1(sp[1])} | ${human.C} : ${human.B} : ${human.same} : ${human.both_unusable} |`);
 }
-lines.push("", "| Column | CozyClay wins | Blender wins | Tie |", "|---|---|---|---|", ...COLS.map(k => `| ${k} | ${wins[k].C} | ${wins[k].B} | ${wins[k].tie} |`));
+lines.push("", "| Column | Carter Studio wins | Blender wins | Tie |", "|---|---|---|---|", ...COLS.map(k => `| ${k} | ${wins[k].C} | ${wins[k].B} | ${wins[k].tie} |`));
 lines.push("", `Rows: ${rows.length} runs, ${Object.keys(verdicts).length} of ${Object.keys(pairs).length} pairs judged. Time: median of start of the request to the final reply; unfinished runs count as 60 min.`);
 const text = `${lines.join("\n")}\n`;
 if (arg("out")) writeFileSync(arg("out"), text);

@@ -1,4 +1,4 @@
-# CozyClay live-control protocol v1
+# Carter Studio live-control protocol v1
 
 The MCP JSON-RPC endpoint deliberately negotiates only protocol version
 `2025-11-25`. Older and draft tracks are rejected during `initialize`.

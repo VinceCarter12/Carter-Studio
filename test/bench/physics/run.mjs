@@ -5,7 +5,7 @@
 // --model takes a bare model (the panel option cliproxy/<model>) or a full panel option value such as
 // v4/claude-opus-5-5 (the v4 engine).
 // One queue per tool, run side by side, each drained by --lanes workers (lane k: Studio ports 6500 + 10k, starting
-// 30 s after lane k-1). Blender needs one lane (its usage is the proxy log by window); CozyClay usage comes from each
+// 30 s after lane k-1). Blender needs one lane (its usage is the proxy log by window); Carter Studio usage comes from each
 // run's session logs (usage.mjs usageOfSessions). A run sends one request (sets.mjs requestText), waits for the agent's final reply or the limit, exports
 // take.json itself, and appends one row to <out>/physics-bench.jsonl. A run dir that has row.json is skipped.
 // --probe banned sends a short request that uses a banned tool instead of the task (rows are marked probe and

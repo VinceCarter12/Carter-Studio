@@ -1,4 +1,4 @@
-// One Studio turn of the v4 tools on CozyClay's pi loop (agent-runner.mjs) instead of Claude Code.
+// One Studio turn of the v4 tools on Carter Studio's pi loop (agent-runner.mjs) instead of Claude Code.
 // Differs from studio-turn.mjs: the turn runs through the route's pi runner on "cliproxy/claude-opus-5-5",
 // with contextView "plain" (no Studio context diet or budget) and effort "high" by default; pi keeps the history.
 // Shared with studio-turn.mjs: the conversation cache (ctx + tool set per Studio sessionId), the first-turn

@@ -62,7 +62,7 @@ function cubeGlb(height) {
 
 	const half = h / 2;
 	const gltf = {
-		asset: { version: "2.0", generator: "CozyClay test cube" },
+		asset: { version: "2.0", generator: "Carter Studio test cube" },
 		scene: 0,
 		scenes: [{ nodes: [0] }],
 		nodes: [{ name: "Cube", mesh: 0 }],

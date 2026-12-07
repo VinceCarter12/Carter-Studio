@@ -59,13 +59,13 @@ export function cubeFbx(height) {
 		"; FBX 7.4.0 project file",
 		// The loader probes fixed character offsets of the first ~200 bytes to
 		// tell ASCII from binary, so this head stays the same for every height.
-		"; CozyClay test cube",
+		"; Carter Studio test cube",
 		"; ----------------------------------------------------",
 		"",
 		"FBXHeaderExtension:  {",
 		"\tFBXHeaderVersion: 1003",
 		"\tFBXVersion: 7400",
-		'\tCreator: "CozyClay test fixture"',
+		'\tCreator: "Carter Studio test fixture"',
 		"}",
 		"",
 		"GlobalSettings:  {",

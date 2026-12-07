@@ -1,5 +1,5 @@
 // The v4 tools (V4Tool: { name, description, inputSchema, run }) as pi AgentTools, so the v4 engine can run on
-// CozyClay's pi loop (agent-runner.mjs) as well as in Claude Code. A result's images go back as image blocks,
+// Carter Studio's pi loop (agent-runner.mjs) as well as in Claude Code. A result's images go back as image blocks,
 // never stringified into the text; a failed result (isError, images kept) or a throw becomes pi's error tool result.
 import { assertToolArguments } from "../pi-tools.mjs";
 import { toTypeBox } from "../schema-to-typebox.mjs";

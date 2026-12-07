@@ -25,7 +25,7 @@ export default [
 			ko: "터미널에서 npx cozyclay를 실행하면 브라우저에 스튜디오가 열립니다.",
 			en: "Run npx cozyclay in a terminal and the studio opens in your browser.",
 		},
-		speech: { ko: "터미널에서 엔피엑스 코지클레이를 실행하면 브라우저에 스튜디오가 열립니다.", en: "Run N P X cozyclay in a terminal and the studio opens in your browser." },
+		speech: { ko: "터미널에서 엔피엑스 카터 스튜디오를 실행하면 브라우저에 스튜디오가 열립니다.", en: "Run N P X cozyclay in a terminal and the studio opens in your browser." },
 		wait: ".v2-start-screen",
 	},
 	{

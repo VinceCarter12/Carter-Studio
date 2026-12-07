@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Start the real CozyClay Studio in an owned headless Chrome process.
+ * Start the real Carter Studio Studio in an owned headless Chrome process.
  *
  * This is intentionally a source-checkout tool. It starts the same dev server,
  * seeds a portable .cclayproject into the browser's storage before the app

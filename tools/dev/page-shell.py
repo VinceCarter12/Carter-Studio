@@ -16,17 +16,17 @@ NAV = """        <nav>
           <a href="/greybox-to-video/">Greybox to video</a>
           <a href="/previs-software/">Previs software</a>
           <a href="/ai-camera-control/">Camera control</a>
-          <a href="https://github.com/HaD0Yun/CozyClay">GitHub</a>
+          <a href="https://github.com/VinceCarter12/Carter-Studio">GitHub</a>
         </nav>"""
 
 FOOTER = """    <footer class="site">
       <div class="wrap">
         <p>
-          <a href="https://github.com/HaD0Yun/CozyClay">Source code (AGPL)</a> ·
+          <a href="https://github.com/VinceCarter12/Carter-Studio">Source code (AGPL)</a> ·
           <a href="https://www.npmjs.com/package/cozyclay">npm</a> ·
           <a href="/privacy/">Privacy</a>
         </p>
-        <p>CozyClay is not affiliated with or endorsed by NVIDIA, ByteDance, Kuaishou, Google or Unity Technologies.</p>
+        <p>Carter Studio is not affiliated with or endorsed by NVIDIA, ByteDance, Kuaishou, Google or Unity Technologies.</p>
       </div>
     </footer>"""
 
@@ -43,8 +43,8 @@ def shell(meta, body):
         "mainEntityOfPage": url,
         "datePublished": meta["published"],
         "dateModified": meta.get("modified", meta["published"]),
-        "author": {"@type": "Organization", "name": "CozyClay", "url": "https://cozyclay.org/"},
-        "publisher": {"@type": "Organization", "name": "CozyClay", "logo": {"@type": "ImageObject", "url": "https://cozyclay.org/media/cozyclay-logo.png"}},
+        "author": {"@type": "Organization", "name": "Carter Studio", "url": "https://cozyclay.org/"},
+        "publisher": {"@type": "Organization", "name": "Carter Studio", "logo": {"@type": "ImageObject", "url": "https://cozyclay.org/media/cozyclay-logo.png"}},
     }
     if meta.get("type") == "WebPage":
         ld.pop("headline"); ld.pop("author"); ld.pop("publisher")
@@ -63,7 +63,7 @@ def shell(meta, body):
     <link rel="stylesheet" href="/site.css" />
 
     <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="CozyClay" />
+    <meta property="og:site_name" content="Carter Studio" />
     <meta property="og:title" content="{meta['og_title']}" />
     <meta property="og:description" content="{meta['description']}" />
     <meta property="og:url" content="{url}" />
@@ -84,7 +84,7 @@ def shell(meta, body):
   <body>
     <header class="site">
       <div class="wrap">
-        <a class="brand" href="/">CozyClay</a>
+        <a class="brand" href="/">Carter Studio</a>
 {NAV}
       </div>
     </header>

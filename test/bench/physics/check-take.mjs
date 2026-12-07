@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// PR 2 check (docs/qa/physics-bench.md): a CozyClay take moved into Blender and exported again gives the same
+// PR 2 check (docs/qa/physics-bench.md): a Carter Studio take moved into Blender and exported again gives the same
 // landmarks within 1 mm.
 //   node test/bench/physics/check-take.mjs [--out dir] [--blender path] [--fbx path]
 // A test-only spec (standIdle, a back tuck, a cartwheel: every joint turns a lot, the root leaves the floor and rolls)

@@ -2,7 +2,7 @@
 import { motionScene } from "../../../src/motion3/scene.js";
 import { bodyScale, figureOf } from "../../../src/lowvis/studio/figure.js";
 
-export const V4_SYSTEM_PROMPT = `You animate one character in CozyClay, a 3D previs studio. The user asks for a motion. Make it physically believable and easy to read from a side view and a front view.
+export const V4_SYSTEM_PROMPT = `You animate one character in Carter Studio, a 3D previs studio. The user asks for a motion. Make it physically believable and easy to read from a side view and a front view.
 
 Work like an animator who owns the rig and the camera:
 1. Design the whole-body motion first. Write down the phases, the key poses, the timing in frames (24 fps), what supports the body in each phase (which hand or foot touches what), and the path of the centre of mass. In the air the COM follows a ballistic arc (g = 9.8 m/s^2); on the ground it stays over the support or the body moves to catch it. Plan anticipation, weight shifts and follow-through.

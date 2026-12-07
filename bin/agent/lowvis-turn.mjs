@@ -16,7 +16,7 @@ export const isLowvisModel = key => key === LOWVIS_MODEL_KEY;
 export function withLowvisModels(listing) {
 	const cliproxy = Array.isArray(listing?.providers) ? listing.providers.find(provider => provider?.id === "cliproxy") : null;
 	if (!cliproxy?.signedIn || !cliproxy.models?.some(model => model?.id === MODEL.id)) return listing;
-	const provider = { id: "lowvis", label: "CozyClay lowvis motion", signedIn: cliproxy.signedIn, authSource: cliproxy.authSource ?? null, models: [{ ...MODEL }] };
+	const provider = { id: "lowvis", label: "Carter Studio lowvis motion", signedIn: cliproxy.signedIn, authSource: cliproxy.authSource ?? null, models: [{ ...MODEL }] };
 	return { ...listing, providers: [...listing.providers, provider], models: [...(Array.isArray(listing.models) ? listing.models : []), { ...MODEL, id: LOWVIS_MODEL_KEY }] };
 }
 

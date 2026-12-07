@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// One CozyClay run through the Studio Agent panel (docs/qa/physics-bench.md, PR 4). Runs under tools/qa-browser.mjs
+// One Carter Studio run through the Studio Agent panel (docs/qa/physics-bench.md, PR 4). Runs under tools/qa-browser.mjs
 // (CDP_PORT, QA_URL) against a dev server with a fresh config home; run.mjs starts both.
 //   node drive-cozyclay.mjs --dir <run dir> --hub <live port> --model cliproxy/claude-opus-5-5 --effort high --timeout-min 60
 // Reads <dir>/start.cclayproject and <dir>/request.txt. Opens the document, picks the model and effort in the panel,

@@ -31,7 +31,7 @@ export async function loginOptions(models, { chatgpt } = {}) {
 	const options = [];
 	for (const provider of models.getProviders()) {
 		const auth = provider.auth ?? {};
-		// ChatGPT keeps CozyClay's own sign-in: its id_token carries the plan and account the image routes read.
+		// ChatGPT keeps Carter Studio's own sign-in: its id_token carries the plan and account the image routes read.
 		const methods = provider.id === "openai-codex"
 			? [{ type: "chatgpt", label: "Sign in with ChatGPT (Plus/Pro)", subscription: true }]
 			: [
@@ -42,7 +42,7 @@ export async function loginOptions(models, { chatgpt } = {}) {
 		const check = provider.id === "openai-codex"
 			? (chatgpt?.() ? { type: "oauth", source: "ChatGPT" } : undefined)
 			: await models.checkAuth(provider.id).catch(() => undefined);
-		// pi 0.99 renamed its Codex lane "OpenAI Codex (legacy)"; here it is CozyClay's ChatGPT sign-in, so it keeps its name
+		// pi 0.99 renamed its Codex lane "OpenAI Codex (legacy)"; here it is Carter Studio's ChatGPT sign-in, so it keeps its name
 		const name = provider.id === "openai-codex" ? "OpenAI Codex" : provider.name ?? provider.id;
 		options.push({ id: provider.id, name, methods, connected: !!check, via: check?.type ?? null, source: check?.source ?? null });
 	}

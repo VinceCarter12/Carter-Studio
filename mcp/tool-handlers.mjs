@@ -1,5 +1,5 @@
 /**
- * The CozyClay authoring tools, as data.
+ * The Carter Studio authoring tools, as data.
  *
  * server.mjs used to register all 26 tools inline, so the only
  * way to run one was to speak MCP to a running server. Every tool here is the
@@ -392,7 +392,7 @@ const liveError = (error) => ({
 
 /** capture_frame's checked frame as a tool result; sculpt_object { capture: true } reuses it. */
 const captureFrameResult = async (maxInlineBytes) => {
-	if (!liveHub?.connected) return liveError(new Error(noLiveEditor("capture_frame requires a connected CozyClay editor with a renderable shot camera.")));
+	if (!liveHub?.connected) return liveError(new Error(noLiveEditor("capture_frame requires a connected Carter Studio editor with a renderable shot camera.")));
 		try {
 			const workspaceHandle = liveWorkspace.getStore();
 			const frame = await liveHub.command("capture_frame", {}, workspaceHandle);
@@ -640,7 +640,7 @@ export const createToolHandlers = ({ projectRootPromise } = {}) => {
 			{
 				title: "Live editor status",
 				description:
-					"Report connected CozyClay editor workspaces and their handles. Multiple editor instances stay connected; " +
+					"Report connected Carter Studio editor workspaces and their handles. Multiple editor instances stay connected; " +
 					"mutations require a workspace_handle whenever routing would otherwise be ambiguous.",
 				inputSchema: {},
 			},
@@ -1079,7 +1079,7 @@ export const createToolHandlers = ({ projectRootPromise } = {}) => {
 				description:
 					"Unlike place_object, import_mesh loads a local GLB, OBJ or FBX file from a filesystem path as a mesh prop instead of placing a catalog kind. " +
 					"Give a path this machine can read (a file:// URL or a leading ~/ is accepted); never send the file's bytes. " +
-					"It needs a connected CozyClay editor: memory-only MCP cannot hold a mesh. " +
+					"It needs a connected Carter Studio editor: memory-only MCP cannot hold a mesh. " +
 					"x and z are floor metres; give one and the other defaults to 0, give neither and the model is stood in front of the shot camera. " +
 					"facing is yaw in degrees and defaults to 0, like the Studio Import button. height is the standing height in metres, and y lifts it off the floor. " +
 					"clay: true replaces the file's materials with matte clay. name labels the prop and defaults to the file name. " +
@@ -1097,7 +1097,7 @@ export const createToolHandlers = ({ projectRootPromise } = {}) => {
 			},
 			async ({ path, clay, name, x, z: zPos, y, facing, height, ...admission }) => {
 				if (!liveHub?.connected) {
-					return liveError(new Error(noLiveEditor("import_mesh requires a connected CozyClay editor. Open the Studio, then call import_mesh again.")));
+					return liveError(new Error(noLiveEditor("import_mesh requires a connected Carter Studio editor. Open the Studio, then call import_mesh again.")));
 				}
 				let mesh;
 				try {
@@ -1175,7 +1175,7 @@ export const createToolHandlers = ({ projectRootPromise } = {}) => {
 					const frame = await captureFrameResult(1_000_000);
 					return { content: [...result.content, ...frame.content] };
 				}
-				if (capture === true) return liveError(new Error(noLiveEditor("capture: true needs a connected CozyClay editor; call sculpt_object without it, or compare_sculpt.")));
+				if (capture === true) return liveError(new Error(noLiveEditor("capture: true needs a connected Carter Studio editor; call sculpt_object without it, or compare_sculpt.")));
 				const sc = scene();
 				if (parent !== undefined && !sc.objects.some((o) => o.id === parent)) {
 					return text(`No object "${parent}" to attach to. Call describe_scene for the current ids.`);
@@ -1413,7 +1413,7 @@ export const createToolHandlers = ({ projectRootPromise } = {}) => {
 			{
 				title: "Apply object mutations as one undo step",
 				description:
-					"Apply up to 100 object mutations in the connected CozyClay editor as one user-visible undo entry. " +
+					"Apply up to 100 object mutations in the connected Carter Studio editor as one user-visible undo entry. " +
 					"This v1 batch supports object mutations only: place_object, update_object, remove_object, group_objects, ungroup_objects. Character ops are not part of this schema because character history is a separate store. " +
 					"atomic defaults to false; when true, any failed operation restores the whole batch. stopOnError defaults to true and independently controls whether later operations run after a failure.",
 				inputSchema: {
@@ -1439,7 +1439,7 @@ export const createToolHandlers = ({ projectRootPromise } = {}) => {
 				},
 			},
 			async ({ ops, atomic, stopOnError, label, ...admission }) => {
-				if (!liveHub?.connected) return text(noLiveEditor("apply_batch requires a connected CozyClay editor."));
+				if (!liveHub?.connected) return text(noLiveEditor("apply_batch requires a connected Carter Studio editor."));
 				try {
 					// #446: the v1 alias is objects-only, so objects.batch (not a
 					// generic run.batch) preserves its options and single undo entry.
@@ -1637,7 +1637,7 @@ export const createToolHandlers = ({ projectRootPromise } = {}) => {
 			{
 				title: "Open a .cclayproject file",
 				description:
-					"Load a project authored in the CozyClay studio (or saved here). Replacing scene ids in a connected editor requires a Studio-issued confirmationToken; returns the load_scenes bus receipt.",
+					"Load a project authored in the Carter Studio studio (or saved here). Replacing scene ids in a connected editor requires a Studio-issued confirmationToken; returns the load_scenes bus receipt.",
 				inputSchema: {
 					path: z.string().describe("path to a .cclayproject file"),
 					confirmationToken: z.string().min(1).max(120).optional().describe("token issued by the Studio UI for this exact scene document"),
@@ -1665,7 +1665,7 @@ export const createToolHandlers = ({ projectRootPromise } = {}) => {
 				// Round-trip through readSceneDocument so an older document is migrated to
 				// the current stage shape rather than trusted as-is.
 				const scenes = readSceneDocument(serializeSceneDocument(result.project.scenesDocument));
-				if (!scenes.document) return text(`That project was written by a newer CozyClay: ${full}`);
+				if (!scenes.document) return text(`That project was written by a newer Carter Studio: ${full}`);
 				const { document: nextDocument, camera: savedCamera } = splitSavedCamera(scenes.document);
 				if (liveHub?.connected) {
 					try {
@@ -1694,7 +1694,7 @@ export const createToolHandlers = ({ projectRootPromise } = {}) => {
 			{
 				title: "Save a .cclayproject file",
 				description:
-					"Write the current state as a .cclayproject file. The CozyClay studio opens this file " +
+					"Write the current state as a .cclayproject file. The Carter Studio studio opens this file " +
 					"directly, so a scene blocked here can be finished in the UI.",
 				inputSchema: {
 					path: z.string().describe("destination path, ending in .cclayproject"),
@@ -1779,7 +1779,7 @@ export const createToolHandlers = ({ projectRootPromise } = {}) => {
 				},
 			},
 			async ({ ids }) => {
-				if (!liveHub?.connected) return liveError(new Error(noLiveEditor("studio_commands requires a connected CozyClay editor.")));
+				if (!liveHub?.connected) return liveError(new Error(noLiveEditor("studio_commands requires a connected Carter Studio editor.")));
 				try {
 					const listed = await liveHub.command("inspect_studio", { scope: "actions", ...(ids ? { ids } : {}) }, liveWorkspace.getStore());
 					return text(JSON.stringify({ actions: listed?.actions ?? [] }));
@@ -1810,7 +1810,7 @@ export const createToolHandlers = ({ projectRootPromise } = {}) => {
 				},
 			},
 			async (args) => {
-				if (!liveHub?.connected) return liveError(new Error(noLiveEditor("studio_run requires a connected CozyClay editor.")));
+				if (!liveHub?.connected) return liveError(new Error(noLiveEditor("studio_run requires a connected Carter Studio editor.")));
 				try {
 					return await runStudioCommand(args);
 				} catch (error) {

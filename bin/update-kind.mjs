@@ -1,5 +1,5 @@
 /**
- * How this copy of CozyClay was installed and started, and the one instruction
+ * How this copy of Carter Studio was installed and started, and the one instruction
  * that updates it (#1413).
  *
  * Install kinds the launcher can really tell apart:
@@ -113,10 +113,10 @@ export function updateCommandOf(install, host = "none") {
 /** The launch line printed when a newer release exists. */
 export function launchNotice(latest, current, install, host = "none") {
 	const head = `cozyclay ${latest} is available (you have ${current}).`;
-	if (host === "installer" || host === "desktop") return `${head} Close CozyClay and open it again to get it.`;
-	if (host === "store") return `${head} Update CozyClay in the store you installed it from.`;
-	if (install === "local") return `${head} In the project folder that has CozyClay installed, run: npm update cozyclay`;
+	if (host === "installer" || host === "desktop") return `${head} Close Carter Studio and open it again to get it.`;
+	if (host === "store") return `${head} Update Carter Studio in the store you installed it from.`;
+	if (install === "local") return `${head} In the project folder that has Carter Studio installed, run: npm update cozyclay`;
 	const command = updateCommandOf(install, host);
-	if (!command) return `${head} Start CozyClay again the way you installed it, with cozyclay@latest in place of cozyclay.`;
+	if (!command) return `${head} Start Carter Studio again the way you installed it, with cozyclay@latest in place of cozyclay.`;
 	return install === "npx" ? `${head} Quit this one, then run: ${command}` : `${head} Run: ${command}`;
 }

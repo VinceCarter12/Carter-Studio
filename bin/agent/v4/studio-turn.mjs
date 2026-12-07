@@ -1,4 +1,4 @@
-// One Studio turn on the v4 engine: one Claude Code agent (sdk.query) with the CozyClay v4 tools on an
+// One Studio turn on the v4 engine: one Claude Code agent (sdk.query) with the Carter Studio v4 tools on an
 // in-process MCP server, one SDK session per Studio conversation (later turns resume it). No coordinator,
 // task board, review, plan capture or supervisor. agent-routes.mjs hands a v4 turn here right after it
 // created the turn's studio tools; everything before that (owner, freshness, session, record) is shared.
@@ -17,7 +17,7 @@ const MODEL = "claude-opus-5-5";
 const IDLE_MS = 60 * 60_000;
 const STOP_GRACE_MS = 5000;
 const MISSING = /no conversation found/i;
-const RESTARTED = "Note: the CozyClay tools restarted since the last turn. The js session and the track store are empty (rig and the host functions are back); the installed take is still on the character.";
+const RESTARTED = "Note: the Carter Studio tools restarted since the last turn. The js session and the track store are empty (rig and the host functions are back); the installed take is still on the character.";
 const SCENE_CHANGED = "Note: the scene's objects changed since your last turn. rig.scene holds the current ones; names you kept from the old scene are not updated.";
 
 // Studio sessionId -> { ctx, toolSet, turns, idle }

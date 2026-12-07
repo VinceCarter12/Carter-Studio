@@ -384,7 +384,7 @@ expect("it lists pi's login methods: connected, subscriptions, api keys", login.
 expect("a login runs pi's flow in the sidecar: start, read prompts and events, answer, cancel", ["startLogin", "readLogin", "answerLogin", "cancelLogin"].every((name) => login.includes(`${name}(`))
 	&& loginClient.includes('"/agent/logins"') && loginClient.includes("/answer"));
 expect("a secret pi asks for is a password field, and nothing typed is kept", login.includes('type={ask.type === "secret" ? "password" : "text"}') && login.includes('onSubmit(value); setValue("")'));
-expect("ChatGPT keeps CozyClay's own sign-in", login.includes('method.type === "chatgpt"') && panel.includes("onChatGPT={signIn}"));
+expect("ChatGPT keeps Carter Studio's own sign-in", login.includes('method.type === "chatgpt"') && panel.includes("onChatGPT={signIn}"));
 expect("a sign-in page and a device code are shown as pi sends them", login.includes('event.type === "auth_url"') && login.includes('event.type === "device_code"') && login.includes("Open the sign-in page"));
 expect("a connected provider can log out through pi", login.includes("logoutProvider(provider.id)") && loginClient.includes("/agent/logout/"));
 // The models first (#1423): listing them can mark a ChatGPT sign-in expired, which the session read then shows.
@@ -574,7 +574,7 @@ const limitedTurn = phase({ lastTurn: { status: "failed", endedAt: 3500, duratio
 expect("a usage limit is stated in a few words", limitedTurn.text === "Failed: provider quota reached", limitedTurn.text);
 // #1043: a rate limit is the provider's quota, says how long to wait, and offers another connected provider.
 {
-	expect("the rate-limit copy names the provider's quota, not CozyClay's", /provider's quota/.test(module_.ERROR_COPY.rate_limit) && /not CozyClay's/.test(module_.ERROR_COPY.rate_limit), module_.ERROR_COPY.rate_limit);
+	expect("the rate-limit copy names the provider's quota, not Carter Studio's", /provider's quota/.test(module_.ERROR_COPY.rate_limit) && /not Carter Studio's/.test(module_.ERROR_COPY.rate_limit), module_.ERROR_COPY.rate_limit);
 	const providers = [
 		{ id: "google", label: "Google Gemini", signedIn: true, models: [{ key: "google/gemini-x" }, { key: "google/gemini-y" }] },
 		{ id: "anthropic", label: "Anthropic", signedIn: false, models: [{ key: "anthropic/claude-x" }] },
@@ -1200,7 +1200,7 @@ expect("no timer drives the auth transition", !/set(Interval|Timeout)\([^)]*(sig
 	};
 	const en = await render((english) => english, { probing: false, onRetry() {} });
 	expect("offline: the title says the agent server is not running", en.includes("<h3>Agent server is not running</h3>"), en);
-	expect("offline: one line says how to start it", en.includes("Start CozyClay with <code>npx cozyclay</code> (or <code>npm run dev</code> in a checkout) to sign in."), en);
+	expect("offline: one line says how to start it", en.includes("Start Carter Studio with <code>npx cozyclay</code> (or <code>npm run dev</code> in a checkout) to sign in."), en);
 	expect("offline: a polite live status with an icon, not colour alone", en.includes('role="status"') && en.includes('aria-live="polite"') && en.includes("<svg") && en.includes('aria-hidden="true"'), en);
 	expect("offline: a Retry button and no sign-in button", en.includes(" Retry</button>") && !en.includes("Sign in with ChatGPT") && !en.includes("another provider"), en);
 	const busy = await render((english) => english, { probing: true, onRetry() {} });
@@ -1210,11 +1210,11 @@ expect("no timer drives the auth transition", !/set(Interval|Timeout)\([^)]*(sig
 	expect("the panel imports the card, and the card decides hosted by the page's protocol or ?try", panel.includes('import { OfflineCard } from "./AgentOfflineCard.jsx";') && cardFile.includes('globalThis.location?.protocol === "https:" || new URLSearchParams(globalThis.location?.search ?? "").has("try")'));
 	const hosted = await render((english) => english, { probing: false, onRetry() {} }, true);
 	expect("hosted: the title offers a look at the agent, not a server that is down", hosted.includes("<h3>See what the agent does</h3>") && !hosted.includes("not running"), hosted);
-	expect("hosted: the ready-made requests come before the way to use it for real", hosted.indexOf('data-fid="agent_demos"') > 0 && hosted.indexOf('data-fid="agent_demos"') < hosted.indexOf("Install CozyClay</a>") && hosted.includes("These are ready-made results"), hosted);
+	expect("hosted: the ready-made requests come before the way to use it for real", hosted.indexOf('data-fid="agent_demos"') > 0 && hosted.indexOf('data-fid="agent_demos"') < hosted.indexOf("Install Carter Studio</a>") && hosted.includes("These are ready-made results"), hosted);
 	// #1183: ?from=studio tells the landing page the visitor came from the Studio, so the command it copies says so
-	expect("hosted: one Install button that opens the landing page's install steps and says it came from the Studio, with no Retry that could only fail", hosted.includes('href="https://cozyclay.org/?from=studio#install"') && hosted.includes("Install CozyClay</a>") && hosted.includes("agent-primary-button") && !hosted.includes("Retry") && !hosted.includes("<code>") && hosted.includes('data-agent-offline="hosted"'), hosted);
+	expect("hosted: one Install button that opens the landing page's install steps and says it came from the Studio, with no Retry that could only fail", hosted.includes('href="https://cozyclay.org/?from=studio#install"') && hosted.includes("Install Carter Studio</a>") && hosted.includes("agent-primary-button") && !hosted.includes("Retry") && !hosted.includes("<code>") && hosted.includes('data-agent-offline="hosted"'), hosted);
 	const hostedKo = await render((_english, koText) => koText, { probing: false, onRetry() {} }, true);
-	expect("hosted: the card reads in Korean under the Korean locale", hostedKo.includes("에이전트가 하는 일 보기") && hostedKo.includes("CozyClay 설치"), hostedKo);
+	expect("hosted: the card reads in Korean under the Korean locale", hostedKo.includes("에이전트가 하는 일 보기") && hostedKo.includes("Carter Studio 설치"), hostedKo);
 	// The demos: a walk and a flip from the sample motions, a street of eight buildings, and a chair to sit on.
 	const demos = readFileSync(new URL("../src/workflow/AgentHostedDemos.jsx", import.meta.url), "utf8");
 	expect("the demos run the same commands the agent would: motion.compile, object.add, object.update", demos.includes('app.bus.run("motion.compile"') && demos.includes('app.bus.run("object.add", { kind: "cube"') && demos.includes('app.bus.run("object.update"') && demos.includes('sampleMotionSpec(demo.motion, who)'));

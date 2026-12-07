@@ -2,7 +2,7 @@
 	"name": "@cozyclay/mcp-runtime",
 	"version": "0.1.0",
 	"private": true,
-	"description": "Pinned dependencies for CozyClay's on-demand MCP runtime.",
+	"description": "Pinned dependencies for Carter Studio's on-demand MCP runtime.",
 	"type": "module",
 	"engines": {
 		"node": ">=22.13"

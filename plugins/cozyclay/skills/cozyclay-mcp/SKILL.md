@@ -1,11 +1,11 @@
 ---
 name: cozyclay-mcp
-description: "Use when driving CozyClay from a coding agent over MCP or when wiring npx -y cozyclay mcp into Claude Code, Codex, Cursor, or any MCP client. Covers tool catalog, live vs memory mode, one-hub-per-port, cclay live as a controller, and troubleshooting."
+description: "Use when driving Carter Studio from a coding agent over MCP or when wiring npx -y cozyclay mcp into Claude Code, Codex, Cursor, or any MCP client. Covers tool catalog, live vs memory mode, one-hub-per-port, cclay live as a controller, and troubleshooting."
 ---
 
-# Drive CozyClay over MCP
+# Drive Carter Studio over MCP
 
-The CozyClay MCP server lets an assistant block a scene, place the camera, compile motion (old engine), and read the shot as film vocabulary — then turn it into an AI image/video prompt.
+The Carter Studio MCP server lets an assistant block a scene, place the camera, compile motion (old engine), and read the shot as film vocabulary — then turn it into an AI image/video prompt.
 
 Start command (also what this plugin’s `.mcp.json` runs):
 

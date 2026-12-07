@@ -1,4 +1,4 @@
-# CozyClay MCP server
+# Carter Studio MCP server
 
 Lets an AI assistant (Claude Desktop, Cursor, any MCP client) block a scene, place the camera,
 compile character motion and read the shot back as film vocabulary — then turn it into an AI
@@ -100,7 +100,7 @@ Rotations are degrees of yaw. Characters are addressed by letter (`"A"`), slot (
 The server hosts `ws://127.0.0.1:5184/live` by default (`COZYCLAY_LIVE_PORT` or
 `--live-port <port>` to change it). Start the editor with that same `COZYCLAY_LIVE_PORT` so its
 Vite build connects to the selected loopback endpoint; `npm run dev` preserves the environment
-variable for the browser. A CozyClay editor tab then connects on its own; `live_status` tells you whether one is attached. With an editor connected, mutations
+variable for the browser. A Carter Studio editor tab then connects on its own; `live_status` tells you whether one is attached. With an editor connected, mutations
 forward to it and reads report its real state — the screen you are looking at is the source of
 truth. Without one, headless-capable tools keep their in-memory behaviour while `capture_frame`
 returns an explicit connected-editor error, and so do `import_mesh`, `studio_commands` and
@@ -130,7 +130,7 @@ frame on the rig, answers the QA groups, and installs the take; `motion.sample` 
 
 This is the old motion engine, which MCP and `cclay live` keep. The Studio's own Agent panel makes
 body motion with its `motion` tool instead (a second model writes the motion, a deterministic
-engine builds it; see [`../INSTALL_FOR_AGENTS.md`](../INSTALL_FOR_AGENTS.md#4-make-motion)). A
+engine builds it; see [`../docs/agent-cli.md`](../docs/agent-cli.md)). A
 compile is made for the body the character stands as: its scale times the figure look's body (the
 cube figure, the default, is 0.943 of the rig at scale 1).
 

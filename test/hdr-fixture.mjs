@@ -5,7 +5,7 @@
 
 /** RGB floats (rows top-down, as a Radiance file stores them) to a valid .hdr file. */
 export function encodeRgbe(width, height, rgb) {
-	const header = new TextEncoder().encode(`#?RADIANCE\n# CozyClay test map\nFORMAT=32-bit_rle_rgbe\n\n-Y ${height} +X ${width}\n`);
+	const header = new TextEncoder().encode(`#?RADIANCE\n# Carter Studio test map\nFORMAT=32-bit_rle_rgbe\n\n-Y ${height} +X ${width}\n`);
 	const bytes = new Uint8Array(header.length + width * height * 4);
 	bytes.set(header);
 	for (let i = 0; i < width * height; i++) {

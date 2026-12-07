@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // PR 1 check (docs/qa/physics-bench.md): every set opens at the same coordinates in both tools.
 //   node test/bench/physics/check-sets.mjs [--sets 1,5] [--out dir] [--blender path] [--fbx path] [--port 6300]
-// Builds each set's CozyClay document and .blend, opens the documents in a headless Studio (cclay live inspect gives
+// Builds each set's Carter Studio document and .blend, opens the documents in a headless Studio (cclay live inspect gives
 // each object's world bounds), reads the .blend bounds from build_scene.py, and compares both with the bounds the
 // set itself implies. Pass: every object and the character root within 1 mm in both tools. Exit 1 otherwise.
 // It also writes each set's two request texts (<id>.request-<tool>.txt) for review. The Studio half runs as

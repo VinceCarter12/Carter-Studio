@@ -60,7 +60,7 @@ const payload = JSON.stringify({
 	distribution: "npm",
 	package: "cozyclay",
 	version: "1.5.0",
-	repository: "HaD0Yun/CozyClay",
+	repository: "VinceCarter12/Carter-Studio",
 	content_sha256: computePackageDigest(directory),
 });
 

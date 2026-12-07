@@ -1,6 +1,6 @@
 // Physical motion bench sets (docs/qa/physics-bench.md): read and check sets/*.json, convert a point to Blender
 // axes, and write the request one tool's agent gets (task sentence + scene description + rules, plan 1.1 and 1.2).
-// Set coordinates are CozyClay's: metres, +Y up, floor y = 0, the character faces +Z and +X is its left.
+// Set coordinates are Carter Studio's: metres, +Y up, floor y = 0, the character faces +Z and +X is its left.
 // Blender is +Z up with the imported Y Bot facing -Y, so a set point (x, y, z) is Blender (x, -z, y).
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -41,7 +41,7 @@ export function loadSets(only = []) {
 	return want.length ? sets.filter(s => want.includes(s.id) || want.includes(String(s.task))) : sets;
 }
 
-/** A set point (CozyClay axes) in Blender axes. */
+/** A set point (Carter Studio axes) in Blender axes. */
 const toBlender = ([x, y, z]) => [x, -z, y];
 
 const num = v => String(Math.round(v * 1000) / 1000);

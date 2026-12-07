@@ -200,10 +200,10 @@ function liveToolsRuntime(mcpRuntime) {
 		const token = randomBytes(32).toString("hex");
 		const livePort = liveHubPort();
 		const liveHub = await startLiveHub(livePort, { token, owner });
-		// EADDRINUSE comes back as null: another CozyClay (or its dev server) owns
+		// EADDRINUSE comes back as null: another Carter Studio (or its dev server) owns
 		// the port, and the Studio page is built to connect to that port, so the
 		// pane would answer every turn with a misleading capability error.
-		if (!liveHub) console.error(`cozyclay: live hub port ${livePort} is already in use (another CozyClay or its dev server?); the Agent pane cannot drive this Studio until that port is free.`);
+		if (!liveHub) console.error(`cozyclay: live hub port ${livePort} is already in use (another Carter Studio or its dev server?); the Agent pane cannot drive this Studio until that port is free.`);
 		registry.setLiveHub(liveHub);
 		const handlers = registry.createToolHandlers().map((tool) => ({
 			...tool,
@@ -389,7 +389,7 @@ export function createAgentHandler({ auth = defaultAuth, codex, models, codexBas
 			await session.modelSession?.abort?.("studio stop");
 			json(res, 200, { ok: true, status: "detached" }); return true;
 		}
-		if (!studioRuntime && !hub && hubDeps.hubPortBusy) throw new StudioProtocolError("CAPABILITY_MISSING", `The Studio live hub could not start: port ${hubDeps.hubPortBusy} is in use by another CozyClay or its dev server. Free that port and relaunch.`);
+		if (!studioRuntime && !hub && hubDeps.hubPortBusy) throw new StudioProtocolError("CAPABILITY_MISSING", `The Studio live hub could not start: port ${hubDeps.hubPortBusy} is in use by another Carter Studio or its dev server. Free that port and relaunch.`);
 		if (!studioRuntime && (!hub?.command || !hub?.workspaceId)) throw new StudioProtocolError("CAPABILITY_MISSING", "Studio execution is not installed.");
 		if (!value.context.host.workspaceHandle) throw new StudioProtocolError("LIVE_HUB_UNAVAILABLE", "A connected editor handle is required.");
 		let session = studioSessions.get(value.sessionId);

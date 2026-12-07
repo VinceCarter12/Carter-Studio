@@ -3,13 +3,13 @@
 // pi's message history into a single prompt (anthropic-subscription-prompt.mjs), and translates
 // the SDK's stream events back into pi assistant-message events (anthropic-subscription-events.mjs).
 // Tools stay host-side: built-in tools off, host tools on an SDK MCP server that always denies, so
-// every tool call returns to CozyClay's harness and the result comes back in the next prompt.
+// every tool call returns to Carter Studio's harness and the result comes back in the next prompt.
 
 import { resolveClaudeCodeExecutable } from "./claude-code-executable.mjs";
 import { buildPromptBlocks, buildPromptStream } from "./anthropic-subscription-prompt.mjs";
 import { applyStreamEvent, emptyOutput, mapStopReason, updateUsage } from "./anthropic-subscription-events.mjs";
 const TOOL_EXECUTION_DENIED_MESSAGE = "Not an error: this is the normal host handoff, so ignore the 'hook error' label. " +
-	"CozyClay runs this tool on the host and returns its result as the next user message. " +
+	"Carter Studio runs this tool on the host and returns its result as the next user message. " +
 	"Wait for that result, and do not mention this message to the user.";
 
 // Environment the SDK subprocess must not inherit: a stored Anthropic key or gateway would make
@@ -28,7 +28,7 @@ function childEnvironment(parent, accessToken) {
 	return {
 		...environment,
 		CLAUDE_CODE_OAUTH_TOKEN: accessToken,
-		// Claude Code's per-turn budget reminder rewrites the prompt every turn; CozyClay's harness
+		// Claude Code's per-turn budget reminder rewrites the prompt every turn; Carter Studio's harness
 		// owns context budgeting. Native auto-compact stays off: pi owns the transcript.
 		CLAUDE_CODE_TOTAL_TOKENS_REMINDER: "off",
 		DISABLE_COMPACT: "1",
@@ -102,7 +102,7 @@ async function jsonSchemaToZodShape(schema) {
 	return shape(schema ?? {});
 }
 
-/** CozyClay's pi tools → an SDK MCP server. The handler never runs: it is the deny backstop. */
+/** Carter Studio's pi tools → an SDK MCP server. The handler never runs: it is the deny backstop. */
 async function buildCustomToolServers(sdk, piTools) {
 	if (!piTools?.length) return undefined;
 	const tools = [];
@@ -161,7 +161,7 @@ export function createSubscriptionStream({ loadSdk, resolveExecutable = resolveC
 						cwd,
 						model: model.id,
 						// No Claude Code built-in tools; host tools come from the MCP server and every
-						// execution is denied, so the tool call always returns to CozyClay's harness.
+						// execution is denied, so the tool call always returns to Carter Studio's harness.
 						tools: [],
 						permissionMode: "dontAsk",
 						includePartialMessages: true,

@@ -158,7 +158,7 @@ try {
 	expect("wire: three model requests (tool call, its result, turn two)", main.length === 3, String(main.length));
 	expect("wire: model claude-opus-5-5, effort high, adaptive thinking", first?.body?.model === "claude-opus-5-5" && first.body.output_config?.effort === "high" && first.body.thinking?.type === "adaptive", JSON.stringify([first?.body?.output_config, first?.body?.thinking]));
 	const system = Array.isArray(first?.body?.system) ? first.body.system : [];
-	expect("wire: the v4 system prompt is a top-level system block", system.some(block => typeof block?.text === "string" && block.text.includes(V4_SYSTEM_PROMPT)) && !JSON.stringify(first?.body?.messages ?? []).includes("You animate one character in CozyClay"), JSON.stringify(system.map(block => String(block?.text ?? "").slice(0, 60))));
+	expect("wire: the v4 system prompt is a top-level system block", system.some(block => typeof block?.text === "string" && block.text.includes(V4_SYSTEM_PROMPT)) && !JSON.stringify(first?.body?.messages ?? []).includes("You animate one character in Carter Studio"), JSON.stringify(system.map(block => String(block?.text ?? "").slice(0, 60))));
 	const names = (first?.body?.tools ?? []).map(tool => tool.name);
 	expect("wire: tools are the five mcp__cozyclay__ tools (plus DeferredToolPlaceholder at most), no built-in tool", names.filter(name => name !== "DeferredToolPlaceholder").sort().join() === TOOL_NAMES.slice().sort().join() && names.length <= 6, names.join(","));
 	expect(`wire: first request body <= ${BODY_MAX} bytes`, first?.bytes <= BODY_MAX, String(first?.bytes));

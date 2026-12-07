@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Browser QA for the text object (src/text/): one object.add puts "CozyClay" on the side of a
+// Browser QA for the text object (src/text/): one object.add puts "Carter Studio" on the side of a
 // box, flat; the same words stand solid beside it; Korean words stand flat. Every picture is
 // the shot render the agent's captures use. Each text adds pixels inside its own measured box.
 //
@@ -67,11 +67,11 @@ const box = await act("object.add", { kind: "cube", name: "Cargo box", placement
 assert.ok(box.ok, box.message);
 assert.ok((await act("object.update", { id: box.affectedIds[0], patch: { scaleX: 2, scaleY: 2, scaleZ: 4, color: "#8aa1b1" } })).ok);
 // one action: the words on the box's +x side, 5 mm off the face, facing +x (rot 90)
-const logo = await act("object.add", { kind: "text", name: "Logo", text: { value: "CozyClay", size: 0.5 }, placement: { x: 1.005, y: 0.7, z: 0, rot: 90 } });
+const logo = await act("object.add", { kind: "text", name: "Logo", text: { value: "Carter Studio", size: 0.5 }, placement: { x: 1.005, y: 0.7, z: 0, rot: 90 } });
 assert.ok(logo.ok, logo.message);
-const solid = await act("object.add", { kind: "text", name: "Solid", text: { value: "CozyClay", size: 0.35, depth: 0.08 }, placement: { x: 2.2, y: 0, z: 1.2, rot: 90 } });
+const solid = await act("object.add", { kind: "text", name: "Solid", text: { value: "Carter Studio", size: 0.35, depth: 0.08 }, placement: { x: 2.2, y: 0, z: 1.2, rot: 90 } });
 assert.ok(solid.ok, solid.message);
-const korean = await act("object.add", { kind: "text", name: "Korean", text: { value: "코지클레이\n프리비즈", size: 0.25, align: "left" }, placement: { x: 2.2, y: 0, z: -1.4, rot: 90 } });
+const korean = await act("object.add", { kind: "text", name: "Korean", text: { value: "카터 스튜디오\n프리비즈", size: 0.25, align: "left" }, placement: { x: 2.2, y: 0, z: -1.4, rot: 90 } });
 assert.ok(korean.ok, korean.message);
 const rows = await evaluate("window.__cozyclay.objects.filter((o) => o.renderer === 'text').map((o) => ({ id: o.id, name: o.name, text: o.text, footprint: o.footprint, height: o.height }))");
 const report = { theme, texts: rows };
@@ -92,7 +92,7 @@ const close = await capture(aim([4.2, 1.1, 0], [1, 0.95, 0], 40));
 await writeFile(`${out}/text-logo.png`, Buffer.from(close.split(",")[1], "base64"));
 // the words change in place and the box follows them
 const logoId = logo.affectedIds[0];
-assert.ok((await act("object.set", { ops: [{ id: logoId, set: { text: { value: "CozyClay Studio" } } }] })).ok);
+assert.ok((await act("object.set", { ops: [{ id: logoId, set: { text: { value: "Carter Studio Studio" } } }] })).ok);
 report.longer = await evaluate(`window.__cozyclay.objects.find((o) => o.id === ${JSON.stringify(logoId)}).footprint`);
 assert.ok(report.longer.width > rows.find((r) => r.id === logoId).footprint.width);
 report.pageErrors = pageErrors;

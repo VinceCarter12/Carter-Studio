@@ -391,16 +391,16 @@ try {
 	assert.equal(line("clone"), "cozyclay 9.9.9 is available (you have 3.1.4). Run: git pull", "a clone is told git pull, not npm install -g");
 	assert.equal(line("global"), "cozyclay 9.9.9 is available (you have 3.1.4). Run: npm install -g cozyclay@latest");
 	assert.equal(line("npx"), "cozyclay 9.9.9 is available (you have 3.1.4). Quit this one, then run: npx cozyclay@latest");
-	assert.match(line("local"), /In the project folder that has CozyClay installed, run: npm update cozyclay$/);
-	assert.match(line("other"), /Start CozyClay again the way you installed it, with cozyclay@latest in place of cozyclay\.$/);
-	for (const host of ["installer", "desktop"]) assert.match(line("npx", host), /Close CozyClay and open it again to get it\.$/, `${host}: no terminal command`);
-	assert.match(line("other", "store"), /Update CozyClay in the store you installed it from\.$/);
+	assert.match(line("local"), /In the project folder that has Carter Studio installed, run: npm update cozyclay$/);
+	assert.match(line("other"), /Start Carter Studio again the way you installed it, with cozyclay@latest in place of cozyclay\.$/);
+	for (const host of ["installer", "desktop"]) assert.match(line("npx", host), /Close Carter Studio and open it again to get it\.$/, `${host}: no terminal command`);
+	assert.match(line("other", "store"), /Update Carter Studio in the store you installed it from\.$/);
 	for (const host of ["installer", "desktop", "store"]) assert.doesNotMatch(line("npx", host), /npm|npx/, host);
 	assert.deepEqual(["clone", "npx", "global", "local", "other"].map((kind) => updateCommandOf(kind)), ["git pull", "npx cozyclay@latest", "npm install -g cozyclay@latest", "npm update cozyclay", null]);
 	assert.equal(updateCommandOf("global", "installer"), null, "a host start has no command to copy");
 	pass("host hint from --via installer|store and COZYCLAY_DESKTOP; the launch line names the step for each kind and host");
 
-	console.log("all Cozy Clay update-check checks PASS");
+	console.log("all Carter Studio update-check checks PASS");
 } finally {
 	delete process.env.COZYCLAY_REGISTRY_URL;
 	await new Promise((resolve) => server.close(resolve));

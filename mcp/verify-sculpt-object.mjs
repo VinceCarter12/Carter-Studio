@@ -54,7 +54,7 @@ assert.match((await sculpt.handler({ id: "sculpt-2" })).content[0].text, /exactl
 assert.match((await sculpt.handler({ id: "sculpt-2", edits: [{ set: "ghost", color: "#000" }] })).content[0].text, /no part named "ghost"/);
 const offline = await sculpt.handler({ recipe: pillar, capture: true });
 assert.equal(offline.isError, true);
-assert.match(offline.content[0].text, /capture: true needs a connected CozyClay editor/);
+assert.match(offline.content[0].text, /capture: true needs a connected Carter Studio editor/);
 
 /* -------------------------------------------- compare_sculpt + images ---- */
 
@@ -106,7 +106,7 @@ const jpegPath = join(tmpdir(), `cozyclay-sculpt-ref-${process.pid}.jpg`);
 writeFileSync(jpegPath, (await import("jpeg-js")).default.encode({ width: w, height: h, data: rgba }, 90).data);
 const viaJpeg = JSON.parse((await compare.handler({ id: "sculpt-2", reference: jpegPath, yaw: 0 })).content[0].text);
 assert.ok(viaJpeg.iou > 0.9, `a JPEG reference scores too (${viaJpeg.iou})`);
-assert.ok((await readImageFromPath(fileURLToPath(new URL("../docs/images/cozyclay-logo.png", import.meta.url)))).width > 0, "a real PNG from the repo decodes");
+assert.ok((await readImageFromPath(fileURLToPath(new URL("../docs/images/carter-studio-logo.png", import.meta.url)))).width > 0, "a real PNG from the repo decodes");
 
 /* ---------------------------------------------------- live editor ---- */
 

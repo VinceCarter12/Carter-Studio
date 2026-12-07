@@ -268,7 +268,7 @@ assert.equal(createCharacterEntry({ scale: 99 }).scale, 3, "an absurd stature cl
 assert.equal(createCharacterEntry({ scale: 0.05 }).scale, 0.2, "a tiny stature clamps to the band");
 assert.equal(createCharacterEntry({ y: -2 }).y, 0, "lift cannot sink below the deck");
 assert.equal(createCharacterEntry({ y: 10 }).y, 10, "lift has no ceiling — a crane shot may hoist the body");
-// CozyClay 3: a 2.x motionRef (npz url / embedded clip) is not a take any more.
+// Carter Studio 3: a 2.x motionRef (npz url / embedded clip) is not a take any more.
 // A compiled take saves its source as motionTake; anything malformed drops.
 assert.equal(createCharacterEntry({ motionRef: { url: "/ardy/motions/legacy.npz", prompt: "walks" } }).motionRef, undefined, "a 2.x motionRef is dropped");
 const takeSpec = { schema: "cozyclay.motion-spec.v1", fps: 24, frames: 48, keys: [] };

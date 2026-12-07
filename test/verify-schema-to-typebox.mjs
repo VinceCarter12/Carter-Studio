@@ -90,4 +90,4 @@ for (const [name, args, reason] of BAD_CASES) {
 assert.throws(() => toTypeBox({ $ref: "#/x" }), /\$ref/, "$ref throws");
 
 console.log(`schemas=${schemas} good=${good} bad=${bad}`);
-console.log("PASS schema-to-typebox converts every CozyClay tool schema and enforces known-good/known-bad fixtures");
+console.log("PASS schema-to-typebox converts every Carter Studio tool schema and enforces known-good/known-bad fixtures");

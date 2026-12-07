@@ -70,7 +70,7 @@ const graph = {
 			position: { x: 80, y: 100 },
 			// preview "render" shows the captured frame instead of the live
 			// Studio iframe, exactly like a Scene node that was already run.
-			data: { label: "CozyClay Scene", sceneName: "CozyClay Scene", status: "complete", statusMessage: "Captured framing PNG", preview: "render", lastOutput: { renderUrl: PIXEL, sceneUrl: "/app/", jobId: null, meta }, outputs: [{ value: PIXEL }], resultUrl: PIXEL },
+			data: { label: "Carter Studio Scene", sceneName: "Carter Studio Scene", status: "complete", statusMessage: "Captured framing PNG", preview: "render", lastOutput: { renderUrl: PIXEL, sceneUrl: "/app/", jobId: null, meta }, outputs: [{ value: PIXEL }], resultUrl: PIXEL },
 		},
 		{ id: "text-qa", type: "text", position: { x: 80, y: 460 }, data: { label: "Text", prompt: "moody rim light, dusk" } },
 		{ id: "shot-prompt-qa", type: "shot-prompt", position: { x: 560, y: 200 }, data: { label: "Shot Prompt", target: "image", referenceOwnsCamera: true, prompt: "" } },

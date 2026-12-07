@@ -1,4 +1,4 @@
-// The lowvis authoring loop on CozyClay's pi agent loop (pi-agent-core's Agent on a pi-ai model), not on Claude Code.
+// The lowvis authoring loop on Carter Studio's pi agent loop (pi-agent-core's Agent on a pi-ai model), not on Claude Code.
 //   const run = await runScene({ name, request, model, effort, images });   // also written to <run folder>/run.json (bin/agent/motion-files.mjs)
 // The model gets the system prompt (prompt.mjs), the user's request (with the pictures given with it) and one tool, motion (compile-tool.mjs). It has no files.
 // Context: the system prompt, the request and the conversation. Only the latest call's images stay in it: older

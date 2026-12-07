@@ -25,7 +25,7 @@ function expect(name, condition, detail = "") {
 const near = (a, b, tol) => (Array.isArray(a) ? a.every((v, i) => Math.abs(v - b[i]) <= tol) : Math.abs(a - b) <= tol);
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
-// 1. Forward: a straight standing figure (CozyClay space, facing +Z, left +X), knees bent slightly forward, elbows back,
+// 1. Forward: a straight standing figure (Carter Studio space, facing +Z, left +X), knees bent slightly forward, elbows back,
 // feet pointing along the body then turned 30 deg about Y and moved. Toes sit along the planted SOMA foot's angles.
 const FLAT_PITCH = 20.8, TOE_OUT = 16.8, rad = d => d * Math.PI / 180;
 const toe = (side, ankle) => { const yaw = rad(side * TOE_OUT), l = 0.14, p = rad(FLAT_PITCH); return add(ankle, [Math.sin(yaw) * l * Math.cos(p), -l * Math.sin(p), Math.cos(yaw) * l * Math.cos(p)]); };

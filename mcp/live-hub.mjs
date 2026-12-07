@@ -82,7 +82,7 @@ const mutationState = (name, description) => {
 
 /**
  * Transport-only implementation of LIVE-PROTOCOL.md. Scene semantics remain
- * with the editor and the server's existing CozyClay imports.
+ * with the editor and the server's existing Carter Studio imports.
  */
 export class LiveHub {
 	constructor(server = null, { token = null, owner = null, port = null, heartbeatMs = DEFAULT_HEARTBEAT_MS } = {}) {

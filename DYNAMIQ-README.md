@@ -1,8 +1,8 @@
-# Carter Studio (internal fork of CozyClay)
+# Carter Studio (internal fork of Carter Studio)
 
-The app is named **Carter Studio** (designer's name, 2026-12-07). Logo: option C, the orange stage block with the white gizmo ring (`_brand/`, old frog icons kept in `_brand/old CozyClay icons`). About reads "Made by Carter. Open source licence: AGPL-3.0." with the "Source code (AGPL)" link under it; keep the licence line, the link and the LICENSE files (the AGPL needs them). The name "CozyClay DynamIQ" is retired (designer, 2026-12-07: "it should be under my name").
+The app is named **Carter Studio** (designer's name, 2026-12-07). Logo: option C, the orange stage block with the white gizmo ring (`_brand/`, old frog icons kept in `_brand/old Carter Studio icons`). About reads "Made by Carter. Open source licence: AGPL-3.0." with the "Source code (AGPL)" link under it; keep the licence line, the link and the LICENSE files (the AGPL needs them). The name "Carter Studio DynamIQ" is retired (designer, 2026-12-07: "it should be under my name").
 
-Our copy of CozyClay 3.3.7 (AGPL, internal use only, not published). Built 2026-12-07 for previs of DynamIQ reels.
+Our copy of Carter Studio 3.3.7 (AGPL, internal use only, not published). Built 2026-12-07 for previs of DynamIQ reels.
 The stock install stays separate and keeps port 5180.
 
 ## Run it

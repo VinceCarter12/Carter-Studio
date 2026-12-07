@@ -1,11 +1,11 @@
-# CozyClay 에셋 시스템 재설계 노트
+# Carter Studio 에셋 시스템 재설계 노트
 STATUS: complete draft — gates pending
 
 > 리서치 기반: `.omo/ulw-research/20260820-184437/` (로컬 작업 폴더라 저장소에는 없다) — 팀 8인(코드베이스·Unity/Unreal·Blender·Godot·웹툴·UI/UX·스켑틱·컨트래리언) + 레인 6개, 1차 소스 95+건, 디베이트 5라운드. 코드 근거는 HEAD `b71358856` 기준.
 
 ## 1. 현황 진단
 
-CozyClay에서 "에셋"이라는 말은 서로 배선이 전혀 다른 세 시스템을 동시에 가리킨다.
+Carter Studio에서 "에셋"이라는 말은 서로 배선이 전혀 다른 세 시스템을 동시에 가리킨다.
 
 | 시스템 | 내용물 | 진입점 | 저장 위치 |
 |---|---|---|---|
@@ -47,13 +47,13 @@ CozyClay에서 "에셋"이라는 말은 서로 배선이 전혀 다른 세 시�
 
 전체 19장: `.omo/ulw-research/20260820-184437/assets/engine-shots/` (로컬 전용, 저장소에 없음)
 
-CozyClay에 시사하는 핵심 수렴점 5개:
+Carter Studio에 시사하는 핵심 수렴점 5개:
 
 1. **소스/파생 분리** — Unity(.meta+아티팩트)·Unreal(DDC)·Godot(.import) 전부: 소스는 보존, 파생물은 레시피로 재생성, 파생 상태는 출처 라벨과 함께 노출. 단 셋 다 파일시스템·팀 전제의 수렴 구현이므로 어휘만 가져온다(§4).
 2. **정체성 ≠ 콘텐츠 해시** — Godot는 체크섬-as-uid를 명시적으로 거부[S29]; Unity는 GUID+fileID[S16]; 출시된 웹 에디터(Excalidraw/tldraw)도 불투명 앱 id[S87,S88]. 해시는 블롭/중복제거 키로 강등.
 3. **드래그 = 인스턴스 생성** — 어느 툴에서도 에셋이 씬으로 '이동'하지 않는다. 브라우저는 정의의 표면, 씬은 인스턴스의 표면, 인스펙터는 문맥 전환[S13,S38].
 4. **참조 인지 삭제** — PlayCanvas(사용처 메뉴)·Spline(remove-unused+undo)·Figma(인스턴스 영향 경고)·Blender(purge 다이얼로그) 수렴; Blockbench(확인 없는 삭제→조용한 dangling)가 반면교사[S69,S22,S77,S46,S64].
-5. **배치는 규정이 아니다** — 4개 엔진·Blender 문서 어디에도 '에셋 브라우저는 하단'이라는 공식 규정·근거가 없다(4중 dead-end 확인). Unity는 도킹 자유, Unreal은 '일시적 서랍+핀'. CozyClay의 하단 탭 유지는 유효한 선택이지 모방 근거가 아니다.
+5. **배치는 규정이 아니다** — 4개 엔진·Blender 문서 어디에도 '에셋 브라우저는 하단'이라는 공식 규정·근거가 없다(4중 dead-end 확인). Unity는 도킹 자유, Unreal은 '일시적 서랍+핀'. Carter Studio의 하단 탭 유지는 유효한 선택이지 모방 근거가 아니다.
 
 **솔로 previs에 맞는 멘탈 모델**: 엔진의 임포트 파이프라인이 아니라 **After Effects의 프로젝트 패널 모델**(프로젝트 = 씬들 + 소스 참조 목록, 중첩으로 재사용)이 가장 가볍게 들어맞는다. 인스턴스 오버라이드 '전파'(Figma/prefab)는 필요가 확인되면 추가하는 full-C 영역.
 
@@ -80,12 +80,12 @@ CozyClay에 시사하는 핵심 수렴점 5개:
 | 리스크 | '보이는데 여전히 깨짐' | kind 남용 (완화: 행동 표 필수) | 관측되지 않은 문제(팀 협업·다중 표현·버전링)를 위한 구조 |
 | 판정 | 부족 | **채택** | 증거 나올 때까지 보류 |
 
-- 엔진 3사(Unity `.meta`/아티팩트, Unreal DDC, Godot `.import`)가 소스/파생 분리에 수렴하는 것은 사실이나, 셋 다 "파일시스템 + 빌드 파이프라인 + 대규모 콘텐츠" 전제를 공유한다 — 수렴하는 구현이지 CozyClay 규모 적합성의 독립 증거가 아니다(스켑틱 라운드 2). 개념은 어휘로 가져오되 4-레이어 영속화는 하지 않는다.
+- 엔진 3사(Unity `.meta`/아티팩트, Unreal DDC, Godot `.import`)가 소스/파생 분리에 수렴하는 것은 사실이나, 셋 다 "파일시스템 + 빌드 파이프라인 + 대규모 콘텐츠" 전제를 공유한다 — 수렴하는 구현이지 Carter Studio 규모 적합성의 독립 증거가 아니다(스켑틱 라운드 2). 개념은 어휘로 가져오되 4-레이어 영속화는 하지 않는다.
 - Excalidraw의 24시간 grace 타이머도 기각: 협업/비동기 경합이 없는 솔로 로컬 앱에는 명시적 미리보기 + undo/휴지통이 더 가벼운 수단으로 같은 안전성을 보장한다.
 
 ## 5. 권장안: C-lite 타깃 아키텍처 + 에셋 셸프 projection
 
-> "다른 scene-first 에디터처럼 CozyClay에도 컴팩트한 재사용 표면이 필요하다. 다만 그들의 파편화된 lifecycle 구현과 달리, 그 표면을 **하나의 타입드 프로젝트 리소스 그래프, 하나의 직렬화 계약, 하나의 전이적 도달성 규칙**으로 받친다 — 콘텐츠 파이프라인 아키텍처를 조기 도입하지 않고." (디베이트 최종 문장)
+> "다른 scene-first 에디터처럼 Carter Studio에도 컴팩트한 재사용 표면이 필요하다. 다만 그들의 파편화된 lifecycle 구현과 달리, 그 표면을 **하나의 타입드 프로젝트 리소스 그래프, 하나의 직렬화 계약, 하나의 전이적 도달성 규칙**으로 받친다 — 콘텐츠 파이프라인 아키텍처를 조기 도입하지 않고." (디베이트 최종 문장)
 
 'C-lite'는 임시 타협이 아니라 **관측된 워크플로에 대한 타깃 아키텍처**다.
 
@@ -161,7 +161,7 @@ graph LR
 
 ## 부록 A. 근거 소스 (발췌 — 전체는 sources-ledger.md)
 
-코드 근거: CozyClay HEAD `b71358856` — file:line은 본문 인라인. 독립 감사 2회(팀 auditor 140 tool calls + explore 레인 63 tool calls) 교차 확인, 테스트 스위트(scene-assets/scene-objects/matte/matte-editor/scenes/project) 통과 확인.
+코드 근거: Carter Studio HEAD `b71358856` — file:line은 본문 인라인. 독립 감사 2회(팀 auditor 140 tool calls + explore 레인 63 tool calls) 교차 확인, 테스트 스위트(scene-assets/scene-objects/matte/matte-editor/scenes/project) 통과 확인.
 
 | 축 | 대표 1차 소스 |
 |---|---|

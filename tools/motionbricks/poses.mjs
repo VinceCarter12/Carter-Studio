@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Experiment: the MotionBricks Smart Primitive target poses (jump 0.5 m, vault 0.75 m, sit, duck under) as CozyClay pose-library
+// Experiment: the MotionBricks Smart Primitive target poses (jump 0.5 m, vault 0.75 m, sit, duck under) as Carter Studio pose-library
 // entries for the Y Bot. Reads the SOMA Smart Primitive documents and their BVH clips from NVlabs/motionbricks at a pinned commit
 // (cached under ~/.cache/cozyclay/motionbricks/soma-clips), samples each target's first pose, retargets it through the motion3
 // channels and compiler, and writes { id, label, prompt, bones, rootY } entries.

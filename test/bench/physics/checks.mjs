@@ -1,7 +1,7 @@
 // Shared measurement definitions of the physical motion bench (docs/qa/physics-bench.md, PR 3; plan 2.1). They read a
 // take.json only, so one code path measures both tools. Every number is a starting value (plan 7: tuned on two trial
 // tasks, then frozen). Diagnostic only: the human verdicts decide quality (plan 4.2).
-// Geometry reuses CozyClay's QA proxies: body capsules (qa/geometry.js CAPSULES), segment masses (qa/com.js), the
+// Geometry reuses Carter Studio's QA proxies: body capsules (qa/geometry.js CAPSULES), segment masses (qa/com.js), the
 // support polygon (convexHull, supportMargin) and the one-frame pop test (qa/style.js popChecks with QA_LIMITS).
 import { QA_LIMITS } from "../../../src/motion3/qa/checks.js";
 import { centerOfMass, supportMargin } from "../../../src/motion3/qa/com.js";

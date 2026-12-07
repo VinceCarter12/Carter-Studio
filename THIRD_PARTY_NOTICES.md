@@ -1,10 +1,10 @@
 # Third-Party Notices
 
-CozyClay is an independent project. The names and licenses below apply only to their respective third-party projects and do not imply sponsorship, affiliation, or endorsement.
+Carter Studio is an independent project. The names and licenses below apply only to their respective third-party projects and do not imply sponsorship, affiliation, or endorsement.
 
 ## Three.js
 
-CozyClay's browser-based 3D studio uses [Three.js](https://threejs.org/) through `three`, `@react-three/fiber`, and `@react-three/drei`.
+Carter Studio's browser-based 3D studio uses [Three.js](https://threejs.org/) through `three`, `@react-three/fiber`, and `@react-three/drei`.
 
 - Copyright (c) 2010-2026 three.js authors
 - License: MIT
@@ -13,7 +13,7 @@ CozyClay's browser-based 3D studio uses [Three.js](https://threejs.org/) through
 
 ## Mediabunny
 
-CozyClay uses [Mediabunny](https://mediabunny.dev/) to mux recorded WebCodecs
+Carter Studio uses [Mediabunny](https://mediabunny.dev/) to mux recorded WebCodecs
 video frames into MP4 files in the browser.
 
 - Copyright (c) 2024-2026 Vanilagy
@@ -23,9 +23,9 @@ video frames into MP4 files in the browser.
 
 ## NVIDIA ARDY
 
-CozyClay provides an optional bridge and data-conversion workflow for externally installed [ARDY](https://github.com/nv-tlabs/ardy), an interactive human-motion generation project from NVIDIA Research.
+Carter Studio provides an optional bridge and data-conversion workflow for externally installed [ARDY](https://github.com/nv-tlabs/ardy), an interactive human-motion generation project from NVIDIA Research.
 
-ARDY is not bundled with CozyClay. Users must obtain, install, and operate ARDY separately under NVIDIA's terms.
+ARDY is not bundled with Carter Studio. Users must obtain, install, and operate ARDY separately under NVIDIA's terms.
 
 - Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES
 - ARDY source license: Apache License 2.0
@@ -37,7 +37,7 @@ ARDY model checkpoints and other model assets may be governed by separate terms,
 ## Meta Llama 3
 
 ARDY's text encoder is based on Meta Llama 3 (`Meta-Llama-3-8B-Instruct`).
-CozyClay does not bundle or redistribute the model weights; the optional
+Carter Studio does not bundle or redistribute the model weights; the optional
 `tools/ardy/setup-text-encoder.py` script downloads them directly from a
 public repository to the user's own machine for local use, together with the
 model's LICENSE and USE_POLICY files.
@@ -67,7 +67,7 @@ bundled.
 
 ## Fonts
 
-CozyClay bundles subsets of two typefaces. Both are licensed under the SIL Open
+Carter Studio bundles subsets of two typefaces. Both are licensed under the SIL Open
 Font License 1.1, which allows them to be redistributed with software as long as
 the copyright notice and the licence travel with the files. The licence texts are
 in `public/fonts/` next to the fonts themselves.
@@ -98,9 +98,9 @@ in `src/text/fonts/`, under its own permissive licence (text in the same folder)
 
 ## Character models
 
-CozyClay ships no third-party character files. The rig character is made by the
+Carter Studio ships no third-party character files. The rig character is made by the
 Studio itself (`src/rig-model.js`): the bones of `src/motion3/rigs/*-tpose.json`
-with a skin that is CozyClay's own figure (`src/lowvis/looks`). Both are part of
+with a skin that is Carter Studio's own figure (`src/lowvis/looks`). Both are part of
 this repository and covered by its licence.
 
 The bones keep the names and the layout of a widely used humanoid convention, so
@@ -158,13 +158,13 @@ The MCP runtime decodes JPEG reference images for `compare_sculpt` with `jpeg-js
 
 ## ONNX Runtime
 
-The Auto Pose tool (`src/poser/`) runs its pose network in the browser with `onnxruntime-web` (WASM); its Node tests use the same package. The Auto Pose network file ships in the npm package (`dist/models/`), not in the git repository or on the hosted site; it is CozyClay's own model and is loaded from the local server on first use.
+The Auto Pose tool (`src/poser/`) runs its pose network in the browser with `onnxruntime-web` (WASM); its Node tests use the same package. The Auto Pose network file ships in the npm package (`dist/models/`), not in the git repository or on the hosted site; it is Carter Studio's own model and is loaded from the local server on first use.
 
 - Copyright (c) Microsoft Corporation
 - License: MIT
 - Source: https://github.com/microsoft/onnxruntime
 - License text: https://github.com/microsoft/onnxruntime/blob/main/LICENSE
 
-## CozyClay license scope
+## Carter Studio license scope
 
-The CozyClay combined work in this repository is distributed under AGPL-3.0-or-later, subject to the transition details in `LICENSING.md`. That license does not replace or relicense Three.js, ARDY, ARDY model checkpoints, the bundled fonts, the character rigs, or any other third-party component.
+The Carter Studio combined work in this repository is distributed under AGPL-3.0-or-later, subject to the transition details in `LICENSING.md`. That license does not replace or relicense Three.js, ARDY, ARDY model checkpoints, the bundled fonts, the character rigs, or any other third-party component.

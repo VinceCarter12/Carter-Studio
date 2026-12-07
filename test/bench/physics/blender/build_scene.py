@@ -1,7 +1,7 @@
 # Set -> .blend for the physical motion bench (docs/qa/physics-bench.md, PR 1).
 #   blender -b --factory-startup --python build_scene.py -- <set.json> <y-bot-tpose.fbx> <out.blend> [bounds.json]
 # The Y Bot FBX is loaded from the local file at build time (it is a Mixamo file, so the .blend is never committed).
-# Set points are CozyClay axes (+Y up, the character faces +Z); Blender is +Z up, so (x, y, z) -> (x, -z, y), and the
+# Set points are Carter Studio axes (+Y up, the character faces +Z); Blender is +Z up, so (x, y, z) -> (x, -z, y), and the
 # imported Y Bot already faces -Y. Objects are built with identity rotation and unit scale (transforms applied), named
 # by their set id, with custom properties "mass" (kg) and "fixed". bounds.json, when asked for, lists each object's
 # world bounds and the character root in set axes, for check-sets.mjs. The armature keeps its build-time bone rests
@@ -21,7 +21,7 @@ ARGV = sys.argv[sys.argv.index("--") + 1:]
 SET_PATH, FBX_PATH, OUT_BLEND = ARGV[:3]
 BOUNDS_PATH = ARGV[3] if len(ARGV) > 3 else None
 SET = json.load(open(SET_PATH, encoding="utf-8"))
-FRAMES = 240  # the same start length as the CozyClay document (shotDocument.frameCount)
+FRAMES = 240  # the same start length as the Carter Studio document (shotDocument.frameCount)
 
 
 def to_blender(p):

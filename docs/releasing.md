@@ -1,4 +1,4 @@
-# Releasing CozyClay
+# Releasing Carter Studio
 
 ## npm package signing
 

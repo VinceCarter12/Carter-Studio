@@ -20,8 +20,8 @@ const room = readFileSync(new URL("../src/room.jsx", import.meta.url), "utf8");
 const look = readFileSync(new URL("../src/stage-lighting.js", import.meta.url), "utf8");
 const theme = readFileSync(new URL("../src/theme.js", import.meta.url), "utf8");
 
-expect("header brand is Cozy Clay", app.includes("Cozy <span>Clay</span>"));
-expect("browser title names the studio", /<title>[^<]*Cozy\s?Clay[^<]*<\/title>/.test(html));
+expect("header brand is Carter Studio", app.includes("Carter <span>Studio</span>"));
+expect("browser title names the studio", /<title>[^<]*Carter Studio[^<]*<\/title>/.test(html));
 expect("IBM Plex Sans is the only active studio UI family", css.includes('@font-face {\n\tfont-family: "IBM Plex Sans";') && !css.includes("font-family:Inter"));
 expect("display and UI roles both use IBM Plex Sans", css.includes("--display: var(--sans)") && css.includes('--sans: "IBM Plex Sans"'));
 expect("numeric editing data has a JetBrains Mono role", css.includes('--mono: "JetBrains Mono"') && css.includes("font-family: var(--mono)"));
@@ -61,4 +61,4 @@ expect(
 );
 
 if (failures) process.exit(1);
-console.log("all Cozy Clay theme checks PASS");
+console.log("all Carter Studio theme checks PASS");

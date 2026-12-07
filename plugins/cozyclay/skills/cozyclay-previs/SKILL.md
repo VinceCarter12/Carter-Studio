@@ -1,11 +1,11 @@
 ---
 name: cozyclay-previs
-description: "Use when blocking a CozyClay scene in the browser or over the terminal: place cast and set, pose figures, frame cameras, author cuts, capture frames, and export AI-video reference. Covers install, the stage → pose → shoot loop, cclay live, and common failures."
+description: "Use when blocking a Carter Studio scene in the browser or over the terminal: place cast and set, pose figures, frame cameras, author cuts, capture frames, and export AI-video reference. Covers install, the stage → pose → shoot loop, cclay live, and common failures."
 ---
 
-# CozyClay browser previs
+# Carter Studio browser previs
 
-CozyClay is open-source previs in a Chromium tab. You block the place, pose the cast, put the camera on it, then export a reference the video model follows. Needs **Node.js 22.19+** and a Chromium browser (Chrome, Edge, Brave, Arc). No GPU, Python, or model download.
+Carter Studio is open-source previs in a Chromium tab. You block the place, pose the cast, put the camera on it, then export a reference the video model follows. Needs **Node.js 22.19+** and a Chromium browser (Chrome, Edge, Brave, Arc). No GPU, Python, or model download.
 
 Canonical agent install notes live in the repo at `INSTALL_FOR_AGENTS.md`. Terminal control detail: `docs/agent-cli.md`. Studio modes: Stage (1) → Pose (2) → Camera (3) → Motion (4).
 
@@ -17,7 +17,7 @@ Prefer the npm package. Do not clone unless you are changing source.
 npx -y cozyclay --no-star
 ```
 
-Ready when it prints `CozyClay is running at http://127.0.0.1:5180/app/`. Background the process. Use `--no-open` when there is no display; `--port 5200` when 5180 is taken; `--no-star` so exit never asks an agent to star the repo.
+Ready when it prints `Carter Studio is running at http://127.0.0.1:5180/app/`. Background the process. Use `--no-open` when there is no display; `--port 5200` when 5180 is taken; `--no-star` so exit never asks an agent to star the repo.
 
 Permanent install: `npm install -g cozyclay` then `cclay` / `cozyclay`. `cclay update --check` reports updates without installing.
 

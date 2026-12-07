@@ -113,7 +113,7 @@ Command: `QA_URL=http://127.0.0.1:5199/ CDP_PORT=9333 node tools/qa-browser.mjs 
 | model load, cached | 392 | 365 |
 
 The target is p95 16 ms per solve (one frame at 60 Hz). Single-threaded WASM misses it, so the page needs cross-origin isolation (COOP/COEP) for threads.
-Today no CozyClay server sends those headers.
+Today no Carter Studio server sends those headers.
 
 ## The Auto Pose tool (`ui/`)
 

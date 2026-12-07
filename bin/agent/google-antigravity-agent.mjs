@@ -1,6 +1,6 @@
 // Starting Google's official antigravity-acp for the google-antigravity lane and picking its
-// native "Log in with Google" (oauth-personal) sign-in. CozyClay holds no Google credential: the
-// binary signs in, stores and refreshes its own tokens; CozyClay only learns "signed in" (the
+// native "Log in with Google" (oauth-personal) sign-in. Carter Studio holds no Google credential: the
+// binary signs in, stores and refreshes its own tokens; Carter Studio only learns "signed in" (the
 // `authenticate` request resolved) or "needs sign-in" (the binary started its browser login).
 import { initializeParams, openAcpConnection } from "./acp-connection.mjs";
 import { locateAntigravityAcp } from "./antigravity-acp-binary.mjs";

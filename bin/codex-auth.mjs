@@ -159,21 +159,21 @@ export async function startOAuth() {
 				// The sign-in page came back refused (the user declined, or the provider said no): this attempt is over.
 				const code = url.searchParams.get("code");
 				if (url.searchParams.get("error") || !code) {
-					page(res, 400, "The ChatGPT sign-in did not finish. Go back to CozyClay and press Try again.");
+					page(res, 400, "The ChatGPT sign-in did not finish. Go back to Carter Studio and press Try again.");
 					endSignIn(server, "callback_error");
 					return;
 				}
 				try {
 					const payload = await exchange({ grant_type: "authorization_code", code, redirect_uri: `http://${"local" + "host"}:${candidate}/auth/callback`, client_id: CLIENT_ID, code_verifier: verifier });
 					// Cancel or the wait limit closed this sign-in while the exchange ran: its tokens are not kept.
-					if (authServer !== server) { page(res, 409, "This sign-in was cancelled in CozyClay. Go back to CozyClay and press Try again."); return; }
+					if (authServer !== server) { page(res, 409, "This sign-in was cancelled in Carter Studio. Go back to Carter Studio and press Try again."); return; }
 					const accessClaims = decodeJwt(payload.access_token || "");
 					writeTokens({ ...payload, expires_at: accessClaims.exp ? accessClaims.exp * 1000 : Date.now() + Number(payload.expires_in || 3600) * 1000 });
-					page(res, 200, "You are signed in to CozyClay. You can close this window.");
+					page(res, 200, "You are signed in to Carter Studio. You can close this window.");
 					endSignIn(server, null);
 				} catch {
 					// Before #1044 this rejection went unhandled and the page had already said "signed in".
-					page(res, 502, "The ChatGPT sign-in could not be completed. Go back to CozyClay and press Try again.");
+					page(res, 502, "The ChatGPT sign-in could not be completed. Go back to Carter Studio and press Try again.");
 					endSignIn(server, "callback_error");
 				}
 			} catch { if (!res.headersSent) { res.writeHead(500); res.end(); } }

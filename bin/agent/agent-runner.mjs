@@ -392,7 +392,7 @@ export function createAgentRunner({ models: suppliedModels, sessionStore, tools 
 					onResponse: (response) => { if (state.active && response?.headers) state.active.lastResponseHeaders = response.headers; },
 					sessionId,
 					// pi-agent-core's Agent attributes requests to pi (OpenRouter, NVIDIA NIM and OpenCode headers); these are
-					// CozyClay's requests, and pi 0.99 sent no attribution, so none is sent.
+					// Carter Studio's requests, and pi 0.99 sent no attribution, so none is sent.
 					identity: { attribution: null },
 					toolExecution: "sequential",
 					// Work a tool left running (input.unfinished, motion-door.mjs): a run that would end first hands its result to the model as a message.

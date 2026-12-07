@@ -1,7 +1,7 @@
 // Verifies the google-antigravity lane without a Google account: a fake ACP agent process
 // (test/fixtures/fake-antigravity-acp.mjs) stands in for Google's antigravity-acp, so what is
 // checked is the client contract — handshake and oauth-personal sign-in, session options (built-ins
-// off, CozyClay tools on the loopback MCP bridge, system prompt appended), model variant choice,
+// off, Carter Studio tools on the loopback MCP bridge, system prompt appended), model variant choice,
 // event mapping (text, thinking, usage, tool handoff), failures that classify as auth /
 // rate_limit, env hygiene, the token-free stored marker, and the binary's download guards.
 import assert from "node:assert/strict";
@@ -86,7 +86,7 @@ assert.deepEqual(PROVIDERS.find((provider) => provider.id === "google").env, ["G
 	assert.deepEqual(call.arguments, { target: "cube", amount: 2 });
 	const reply = log.find((entry) => entry.toolReply);
 	assert.deepEqual(reply.tools, ["add_object"]);
-	assert.equal(reply.toolReply.isError, true, "the bridge runs nothing; it hands the call to CozyClay");
+	assert.equal(reply.toolReply.isError, true, "the bridge runs nothing; it hands the call to Carter Studio");
 	assert.ok(log.some((entry) => entry.method === "session/cancel"));
 }
 

@@ -2,7 +2,7 @@
 	"name": "@cozyclay/mcp",
 	"version": "0.1.0",
 	"private": true,
-	"description": "MCP server for CozyClay — block a scene, place the camera, and get film vocabulary and AI prompts back.",
+	"description": "MCP server for Carter Studio — block a scene, place the camera, and get film vocabulary and AI prompts back.",
 	"type": "module",
 	"bin": {
 		"cozyclay-mcp": "server.mjs"

@@ -69,7 +69,7 @@ export const PROVIDERS = [
 	{ id: "openai", label: "OpenAI", auth: "api_key", env: ["OPENAI_API_KEY"] },
 	{ id: "google", label: "Google Gemini", auth: "api_key", env: ["GEMINI_API_KEY", "GOOGLE_API_KEY"] },
 	// Google AI subscription through Google's official antigravity-acp agent over ACP (google-antigravity.mjs); its
-	// Google sign-in and tokens stay inside that binary, CozyClay stores only a token-free marker.
+	// Google sign-in and tokens stay inside that binary, Carter Studio stores only a token-free marker.
 	{ id: "google-antigravity", label: "Gemini (Google AI subscription)", auth: "oauth", env: [] },
 	{ id: "minimax", label: "MiniMax", auth: "api_key", env: ["MINIMAX_API_KEY"] }, { id: "minimax-cn", label: "MiniMax (China)", auth: "api_key", env: ["MINIMAX_CN_API_KEY"] },
 	{ id: "openrouter", label: "OpenRouter", auth: "api_key", env: ["OPENROUTER_API_KEY"] },
@@ -88,7 +88,7 @@ const providerConfig = (id) => PROVIDERS.find((provider) => provider.id === id);
 export async function loadProvider(id, { baseUrl, env = process.env } = {}) {
 	if (!providerConfig(id)) throw Object.assign(new Error(`Unknown provider: ${id}`), { code: "UNKNOWN_PROVIDER" });
 	if (id === "openai-codex") ensureCodexFetchPatched();
-	// Both Anthropic lanes come from CozyClay's own module: the subscription lane, and pi-ai's
+	// Both Anthropic lanes come from Carter Studio's own module: the subscription lane, and pi-ai's
 	// API-key lane minus the OAuth login it also advertises (see anthropicLaneProvider).
 	const provider = id === "cliproxy"
 		? await cliproxyProvider({ baseUrl, env })
@@ -97,7 +97,7 @@ export async function loadProvider(id, { baseUrl, env = process.env } = {}) {
 		: id === "anthropic" || id === "anthropic-subscription"
 			? await import("./anthropic-subscription.mjs").then((module) => module.anthropicLaneProvider(id))
 			: await import(`@earendil-works/pi-ai/providers/${id}`).then((module) => module[factories[id]]());
-	// pi 0.99 gave the API-key OpenAI lane a ChatGPT sign-in too; CozyClay's ChatGPT sign-in is the
+	// pi 0.99 gave the API-key OpenAI lane a ChatGPT sign-in too; Carter Studio's ChatGPT sign-in is the
 	// openai-codex lane, so the panel keeps showing one ChatGPT button.
 	if (id === "openai") provider.auth = { ...provider.auth, oauth: undefined };
 	if (baseUrl && id !== "cliproxy") {
@@ -212,7 +212,7 @@ function unknownModel(requested) {
 
 // Shared between the legacy provider-status route and the models registry
 // below: the label a signed-in provider surfaces ("env", "file", "chatgpt")
-// comes from CozyClay's own stored credentials, never from pi's free-form
+// comes from Carter Studio's own stored credentials, never from pi's free-form
 // `AuthResult.source` string.
 function resolveAuthSource(provider, { auth, saved, env }) {
 	if (provider.id === "openai-codex") {

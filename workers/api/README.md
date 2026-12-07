@@ -1,9 +1,9 @@
-# CozyClay API Worker
+# Carter Studio API Worker
 
 The Cloudflare Worker behind `api.cozyclay.org`: Google sign-in. It lives in this repository under
 `AGPL-3.0-or-later` like everything else.
 
-CozyClay 3 removed the hosted Kimodo motion queue (`/jobs`, `/r/:token.npz`,
+Carter Studio 3 removed the hosted Kimodo motion queue (`/jobs`, `/r/:token.npz`,
 `/worker/*`), its composer and ticket pages (`demo/`, `d/`) and the GPU-box
 poller (`tools/demo-worker/`), and the hosted video-model route (`/v1/motion/*`)
 whose Studio client went with AI video. Motion is compiled in the Studio now.

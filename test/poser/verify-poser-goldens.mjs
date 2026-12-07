@@ -1,4 +1,4 @@
-// Regression and property tests of the poser on CozyClay's Y Bot, against the goldens written by
+// Regression and property tests of the poser on Carter Studio's Y Bot, against the goldens written by
 // make-poser-goldens.mjs for the cases in poser-cases.mjs. A recorded network stands in for the model, so everything
 // but the last block runs without the model file; with the file present, the real network runs the same cases too.
 import assert from "node:assert/strict";

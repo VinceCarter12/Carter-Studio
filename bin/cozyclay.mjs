@@ -137,7 +137,7 @@ const HELP = `cozyclay - browser-based 3D staging studio
   npx cozyclay --no-star    never ask about starring the repo
   npx cozyclay --no-update-check
                             do not look for a newer release
-  npx cozyclay --via site   say where you found CozyClay (site, playground, x,
+  npx cozyclay --via site   say where you found Carter Studio (site, playground, x,
                             hn, reddit, github, friend or other); recorded once,
                             with the anonymous first launch
   cclay telemetry status   show anonymous telemetry status
@@ -217,7 +217,7 @@ if (argv[0] === "mcp") {
 	const state = readTelemetryState(STATE_FILE);
 	console.log(telemetryStatusLine(state, { officialPackage: OFFICIAL_PACKAGE, sourceCheckout: SOURCE_CHECKOUT }));
 	console.log(`Internal QA: ${state.internalQa ? "on" : "off"}`);
-	if (action !== "status") console.log("Reload any open CozyClay studio tab to apply this setting.");
+	if (action !== "status") console.log("Reload any open Carter Studio studio tab to apply this setting.");
 } else {
 
 const opts = parseArgs(argv);

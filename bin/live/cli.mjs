@@ -14,7 +14,7 @@ import { connectController, discoverEndpoint, LiveCliError, resolveLivePort } fr
 import { commandArguments, jsonFlag, operationArguments, saveToFile, UsageError } from "./files.mjs";
 import { admissionEnvelope, describeEditors, inspectArguments, numberedPath, pngFromDataUrl, selectWorkspace } from "./studio.mjs";
 
-const USAGE = `cclay live - drive a running CozyClay studio from a terminal
+const USAGE = `cclay live - drive a running Carter Studio studio from a terminal
 
   cclay live status [--wait]             the hub, its editors, and the selected one
   cclay live describe                    read the live scene document

@@ -1,4 +1,4 @@
-// CLIProxyAPI, the one provider CozyClay adds to pi's built-ins (moved out of providers.mjs for #pi-login).
+// CLIProxyAPI, the one provider Carter Studio adds to pi's built-ins (moved out of providers.mjs for #pi-login).
 // Its login is pi's own api-key login shape: the flow asks for the server address and then the key, and
 // returns one api-key credential that carries the address as provider env (CLIPROXY_BASE_URL), so an app
 // opened from the Dock needs no shell variable. The address is read when the registry is built: the

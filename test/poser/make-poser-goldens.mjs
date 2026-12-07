@@ -1,5 +1,5 @@
 // Writes test/fixtures/poser/ybot-goldens.json: what src/poser answers for the authored cases in poser-cases.mjs on
-// CozyClay's Y Bot rig JSON, with the network inputs and outputs it used. Needs the model file:
+// Carter Studio's Y Bot rig JSON, with the network inputs and outputs it used. Needs the model file:
 //   node test/poser/make-poser-goldens.mjs
 // Regenerate only when a change to the poser is meant to change its answers; the diff shows which cases moved.
 import { writeFileSync } from "node:fs";

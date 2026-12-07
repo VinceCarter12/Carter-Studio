@@ -33,7 +33,7 @@ function cubeObj(height) {
 		[half, h, half],
 		[-half, h, half],
 	];
-	const lines = [`# CozyClay test cube, height ${h} m`, "o Cube"];
+	const lines = [`# Carter Studio test cube, height ${h} m`, "o Cube"];
 	for (const [x, y, z] of vertices) lines.push(`v ${x} ${y} ${z}`);
 	for (const [a, b, c] of TRIANGLES) lines.push(`f ${a + 1} ${b + 1} ${c + 1}`);
 	return `${lines.join("\n")}\n`;

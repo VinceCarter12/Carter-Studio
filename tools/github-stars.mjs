@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-const REPO = "HaD0Yun/CozyClay";
+const REPO = "VinceCarter12/Carter-Studio";
 const BADGE = '<span class="gh-stars" hidden></span>';
 
 export function formatStars(count) {
@@ -21,7 +21,7 @@ export function fillStars(html, label) {
 	if (!label || !html.includes(BADGE)) return html;
 	return html
 		.replace(BADGE, `<span class="gh-stars">${label}</span>`)
-		.replace('aria-label="CozyClay on GitHub"', `aria-label="CozyClay on GitHub, ${label} stars"`);
+		.replace('aria-label="Carter Studio on GitHub"', `aria-label="Carter Studio on GitHub, ${label} stars"`);
 }
 
 async function fetchStars() {

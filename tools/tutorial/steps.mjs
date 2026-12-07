@@ -56,7 +56,7 @@ function localizeStep(value, local) {
 /** The words a card shows, in `locale`. */
 function cardContent(step, { episode, chapter, locale }) {
 	const titled = episode.chapters.filter((item) => item.title);
-	if (step.card === "opening") return { eyebrow: "CozyClay", title: episode.title[locale], subtitle: episode.subtitle?.[locale] };
+	if (step.card === "opening") return { eyebrow: "Carter Studio", title: episode.title[locale], subtitle: episode.subtitle?.[locale] };
 	// Titles that carry their own number ("2 · Layout tour") are listed as they are.
 	const titles = titled.map((item) => item.title[locale]);
 	const items = titles.length ? { titles, numbered: !titles.every((title) => /^\d/.test(title)) } : null;

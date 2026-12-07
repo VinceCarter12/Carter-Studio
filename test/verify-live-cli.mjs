@@ -652,7 +652,7 @@ await saveToFile(async () => (${JSON.stringify(describeValue())}), ${JSON.string
 	const usage = await run(["inspect"]);
 	assert.equal(usage.code, 2, `a missing required flag exits 2: ${usage.stdout}`);
 	assert.equal(only(usage).error.code, "USAGE");
-	assert.match(usage.stderr, /cclay live - drive a running CozyClay studio/);
+	assert.match(usage.stderr, /cclay live - drive a running Carter Studio studio/);
 	const unknownVerb = await run(["teleport"]);
 	assert.equal(unknownVerb.code, 2);
 	assert.match(only(unknownVerb).error.message, /unknown verb/);

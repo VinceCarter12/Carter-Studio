@@ -21,8 +21,8 @@ export default {
 		},
 		{
 			id: "0.3",
-			narration: t("어디서 알게 됐는지 묻는 질문이 한 번 나옵니다. 답하거나 skip을 입력하세요.", "It asks once where you heard about CozyClay. Answer, or type skip."),
-			terminal: { print: ["How did you hear about CozyClay? [x/hn/reddit/github/site/friend/other/skip] "], type: "skip" },
+			narration: t("어디서 알게 됐는지 묻는 질문이 한 번 나옵니다. 답하거나 skip을 입력하세요.", "It asks once where you heard about Carter Studio. Answer, or type skip."),
+			terminal: { print: ["How did you hear about Carter Studio? [x/hn/reddit/github/site/friend/other/skip] "], type: "skip" },
 			hold: 600,
 		},
 		{
@@ -34,9 +34,9 @@ export default {
 		{
 			id: "0.5",
 			narration: t("스튜디오가 http://127.0.0.1:5180/app/ 에서 실행되고 브라우저가 자동으로 열립니다. Safari와 Firefox는 지원하지 않습니다.", "The studio runs at http://127.0.0.1:5180/app/ and your browser opens it. Safari and Firefox are not supported."),
-			terminal: { print: ["CozyClay is running at http://127.0.0.1:5180/app/", "Use a Chromium-based browser — Safari and Firefox are not supported."] },
+			terminal: { print: ["Carter Studio is running at http://127.0.0.1:5180/app/", "Use a Chromium-based browser — Safari and Firefox are not supported."] },
 			hold: 300,
 		},
-		spot("0.5b", { css: "#screen .line", text: "CozyClay is running at" }),
+		spot("0.5b", { css: "#screen .line", text: "Carter Studio is running at" }),
 	],
 };

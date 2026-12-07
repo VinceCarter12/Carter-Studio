@@ -120,7 +120,6 @@
     "mcp/README.md",
     "mcp/LIVE-PROTOCOL.md",
     "README.md",
-    "INSTALL_FOR_AGENTS.md",
     "CHANGELOG.md",
     "LICENSE",
     "LICENSES",
@@ -157,11 +156,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/HaD0Yun/CozyClay.git"
+    "url": "git+https://github.com/VinceCarter12/Carter-Studio.git"
   },
   "homepage": "https://cozyclay.org/",
   "bugs": {
-    "url": "https://github.com/HaD0Yun/CozyClay/issues"
+    "url": "https://github.com/VinceCarter12/Carter-Studio/issues"
   },
   "publishConfig": {
     "access": "public"

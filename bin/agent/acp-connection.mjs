@@ -85,12 +85,12 @@ export function openAcpConnection({ command, args = [], env, cwd, spawn = defaul
 	};
 }
 
-/** The handshake every ACP client sends first. No fs/terminal capability: the agent gets CozyClay's tools only. */
+/** The handshake every ACP client sends first. No fs/terminal capability: the agent gets Carter Studio's tools only. */
 export function initializeParams(version) {
 	return {
 		protocolVersion: ACP_PROTOCOL_VERSION,
 		clientCapabilities: { fs: { readTextFile: false, writeTextFile: false }, terminal: false },
-		clientInfo: { name: "cozyclay", title: "CozyClay Studio", version: String(version ?? "0") },
+		clientInfo: { name: "cozyclay", title: "Carter Studio Studio", version: String(version ?? "0") },
 	};
 }
 

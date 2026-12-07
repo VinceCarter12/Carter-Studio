@@ -3,7 +3,7 @@
 **Status: plan, not shipped.** The research audit (20260825-221744) found every
 competitor (Spline, Womp, Rive, LTX) gates the editor behind account creation,
 and community complaints name mandatory signup as a first-session abandonment
-trigger. CozyClay already has no login — this document is the experiment plan
+trigger. Carter Studio already has no login — this document is the experiment plan
 to turn that into a measured advantage instead of an accident.
 
 ## Hypothesis

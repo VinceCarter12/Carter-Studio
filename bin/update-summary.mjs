@@ -9,7 +9,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const RELEASE_URL = "https://api.github.com/repos/HaD0Yun/CozyClay/releases/tags/v{version}";
+const RELEASE_URL = "https://api.github.com/repos/VinceCarter12/Carter-Studio/releases/tags/v{version}";
 const FETCH_TIMEOUT_MS = 2000;
 const MAX_CHARS = 120;
 const VERSION = /^\d+\.\d+\.\d+$/;

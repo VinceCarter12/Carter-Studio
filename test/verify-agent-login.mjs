@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // pi's provider login in the agent panel (#pi-login):
-// 1. /agent/logins lists pi's login methods (ChatGPT as CozyClay's own sign-in), connected providers first;
+// 1. /agent/logins lists pi's login methods (ChatGPT as Carter Studio's own sign-in), connected providers first;
 // 2. a login runs pi's flow in the sidecar: prompts and events come out in order, answers go back, the
 //    credential lands through the registry's CredentialStore (auth.json for credentials with env or OAuth),
 //    and pi's logout removes it; a cancelled flow ends as cancelled;
@@ -92,7 +92,7 @@ const until = async (flowId, after, want) => {
 	throw new Error("the flow never produced the expected entry");
 };
 
-await check("/agent/logins lists pi's methods; ChatGPT stays CozyClay's sign-in; subscriptions before api keys", async () => {
+await check("/agent/logins lists pi's methods; ChatGPT stays Carter Studio's sign-in; subscriptions before api keys", async () => {
 	const { status, body } = await request("/agent/logins");
 	assert.equal(status, 200);
 	const byId = Object.fromEntries(body.providers.map((entry) => [entry.id, entry]));
@@ -102,7 +102,7 @@ await check("/agent/logins lists pi's methods; ChatGPT stays CozyClay's sign-in;
 	assert.deepEqual(byId.anthropic.methods.map((method) => method.type), ["api_key"]);
 	assert.deepEqual(byId["anthropic-subscription"].methods.map((method) => method.type), ["oauth"]);
 	assert.equal(byId["anthropic-subscription"].methods[0].subscription, true);
-	// pi's OpenAI API lane also offers a ChatGPT sign-in; CozyClay's ChatGPT sign-in is openai-codex.
+	// pi's OpenAI API lane also offers a ChatGPT sign-in; Carter Studio's ChatGPT sign-in is openai-codex.
 	assert.deepEqual(byId.openai.methods.map((method) => method.type), ["api_key"]);
 	assert.deepEqual(byId["fake-cloud"].methods.map((method) => method.type), ["oauth", "api_key"]);
 	assert.ok(byId.cliproxy.methods.some((method) => method.type === "api_key"));

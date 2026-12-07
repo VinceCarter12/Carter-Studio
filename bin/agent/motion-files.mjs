@@ -4,7 +4,7 @@
 // - A source checkout (a .git beside src/, as a clone or a worktree has): <root>/lowvis-out/pi/<name>/ and the clip at
 //   <root>/public/lowvis/clips/pi/<name>.json, all kept, as the try-out and the measuring tools read them (both ignored by git).
 // - An installed package (no .git: an npm cache or a global prefix, maybe read-only): nothing under the package. Each
-//   run has a folder <config>/motion-runs/<name>/ (run.json, the sheets, clip.json), in the user's CozyClay config folder
+//   run has a folder <config>/motion-runs/<name>/ (run.json, the sheets, clip.json), in the user's Carter Studio config folder
 //   where the Studio keeps its sessions (session-store.mjs), made for the user alone (mode 0700: a run record holds the
 //   request, as a session file does, which that store writes 0600). Nothing reads a run's files after its install
 //   but the user, so only the newest KEEP runs stay: older ones are removed when a run starts.

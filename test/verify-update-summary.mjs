@@ -26,7 +26,7 @@ try {
 	};
 	let summary = createReleaseSummary({ stateDir: dir, fetchImpl, env: {} });
 	assert.equal(await summary("3.4.0"), "New shot timing.");
-	assert.equal(calls[0].url, "https://api.github.com/repos/HaD0Yun/CozyClay/releases/tags/v3.4.0");
+	assert.equal(calls[0].url, "https://api.github.com/repos/VinceCarter12/Carter-Studio/releases/tags/v3.4.0");
 	assert.equal(calls[0].init.credentials, undefined, "no credentials option");
 	assert.equal(await summary("3.4.0"), "New shot timing.");
 	assert.equal(calls.length, 1, "once per version in a process");
@@ -57,4 +57,4 @@ try {
 	chmodSync(dir, 0o700);
 	rmSync(dir, { recursive: true, force: true });
 }
-console.log("all Cozy Clay update-summary checks PASS");
+console.log("all Carter Studio update-summary checks PASS");

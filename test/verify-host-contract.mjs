@@ -27,7 +27,7 @@ const scratch = mkdtempSync(join(tmpdir(), "cozyclay-host-contract-"));
 const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 // The installed host's flags and its ready pattern, exactly as it uses them.
 const HOST_FLAGS = ["--no-open", "--no-star", "--no-update-check", "--via", "installer"];
-const LEGACY_READY = /CozyClay is running at (https?:\/\/\S+)/;
+const LEGACY_READY = /Carter Studio is running at (https?:\/\/\S+)/;
 
 // A package root with the launcher and a stub build: the launcher serves
 // dist/ and needs nothing else to start. Without mcp/ it starts no live hub.
@@ -118,7 +118,7 @@ try {
 			const machine = lines.findIndex((line) => line.startsWith("{"));
 			assert.ok(machine >= 0 && machine < human, "the JSON ready line comes before the human line");
 			assert.deepEqual(JSON.parse(lines[machine]), { cozyclay: "ready", url, ...contract });
-			assert.equal(lines[human], `CozyClay is running at ${url}`, "the human line stays word for word");
+			assert.equal(lines[human], `Carter Studio is running at ${url}`, "the human line stays word for word");
 			assert.equal(lines.filter((line) => LEGACY_READY.test(line)).length, 1, "an installed host's pattern matches one line only");
 			assert.equal(LEGACY_READY.exec(lines[human])[1], url);
 			console.log("PASS COZYCLAY_DESKTOP=1 prints the JSON ready line before the unchanged human line");
@@ -140,7 +140,7 @@ try {
 		// Without the env var nothing changes for a person in a terminal.
 		const printed = [];
 		announceReady("http://127.0.0.1:5200/app/", version, { env: {}, log: (line) => printed.push(line) });
-		assert.deepEqual(printed, ["CozyClay is running at http://127.0.0.1:5200/app/", "Use a Chromium-based browser — Safari and Firefox are not supported."]);
+		assert.deepEqual(printed, ["Carter Studio is running at http://127.0.0.1:5200/app/", "Use a Chromium-based browser — Safari and Firefox are not supported."]);
 		console.log("PASS without COZYCLAY_DESKTOP the launcher prints only the human lines");
 	}
 

@@ -104,7 +104,7 @@ export async function ensureMcpRuntime() {
 	} catch {
 		// Installed below.
 	}
-	console.error("cozyclay: installing MCP server dependencies (one-time per CozyClay version)...");
+	console.error("cozyclay: installing MCP server dependencies (one-time per Carter Studio version)...");
 	const result = await installMcpRuntime();
 	if (result.code !== 0) {
 		throw Object.assign(

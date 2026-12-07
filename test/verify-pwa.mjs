@@ -7,12 +7,12 @@ const pass = (message) => {
 };
 
 const manifest = JSON.parse(readFileSync("public/manifest.webmanifest", "utf8"));
-assert.equal(manifest.name, "Cozy Clay");
+assert.equal(manifest.name, "Carter Studio");
 assert.equal(manifest.start_url, "/app/");
 assert.equal(manifest.scope, "/app/");
 assert.equal(manifest.display, "standalone");
 assert.equal(manifest.lang, "en");
-pass("manifest launches the Cozy Clay studio at /app/");
+pass("manifest launches the Carter Studio studio at /app/");
 const iconsBySize = new Map(manifest.icons.map((icon) => [icon.sizes, icon]));
 assert.equal(iconsBySize.get("192x192")?.type, "image/png");
 assert.equal(iconsBySize.get("512x512")?.type, "image/png");
@@ -98,4 +98,4 @@ pass("installation fails fast when a required offline asset is missing");
 const vite = readFileSync("vite.config.js", "utf8");
 assert.match(vite, /base:\s*"\/"/);
 pass("root Vite base keeps studio assets reachable from /app/");
-console.log("all Cozy Clay PWA checks PASS");
+console.log("all Carter Studio PWA checks PASS");

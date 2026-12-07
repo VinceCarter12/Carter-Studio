@@ -40,7 +40,7 @@ await new Promise((resolvePromise, reject) => {
 	probe.listen({ port: mainPort, host: "127.0.0.1" }, () => probe.close(resolvePromise));
 }).catch((err) => {
 	if (err?.code !== "EADDRINUSE") throw err;
-	console.error(`[dev] port ${mainPort} is taken (another CozyClay dev server?). Try --port ${mainPort + 100}.`);
+	console.error(`[dev] port ${mainPort} is taken (another Carter Studio dev server?). Try --port ${mainPort + 100}.`);
 	process.exit(1);
 });
 

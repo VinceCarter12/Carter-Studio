@@ -1,6 +1,6 @@
 # Bundled fonts
 
-The `.woff2` files in this directory are redistributed with CozyClay under the
+The `.woff2` files in this directory are redistributed with Carter Studio under the
 SIL Open Font License 1.1. Each family has its upstream OFL text beside the
 font files. The Inter and Instrument Serif files are still in use: `index.html`
 loads `inter-latin.woff2` and `instrument-serif-latin.woff2`, and `public/sw.js`

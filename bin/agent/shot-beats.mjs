@@ -13,7 +13,7 @@
 export const BEATS_LIMITS = Object.freeze({ transcriptChars: 14_000, messageChars: 1_500, frames: 30, timeoutMs: 180_000, actionChars: 1400 });
 
 export const BEATS_SYSTEM_PROMPT = [
-	"You write the action lines of a video-generation prompt for a previs scene made in CozyClay Studio.",
+	"You write the action lines of a video-generation prompt for a previs scene made in Carter Studio Studio.",
 	"A video model will get a blurred, blocky copy of this previs as a reference, plus your lines. It cannot read actions from the blur, so your lines carry what each person does and when.",
 	"",
 	"Inputs:",

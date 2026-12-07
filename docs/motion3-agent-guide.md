@@ -1,4 +1,4 @@
-# Motion in CozyClay 3: how the agent authors it
+# Motion in Carter Studio 3: how the agent authors it
 
 > **This is the old motion engine's guide.** Since 3.3.0 the Studio's Agent panel makes body motion
 > with the `motion` tool: a second model, the motion writer, writes the motion and a deterministic

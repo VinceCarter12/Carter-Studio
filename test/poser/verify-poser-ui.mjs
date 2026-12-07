@@ -1,5 +1,5 @@
 // Auto Pose tool logic without a browser: handle state, coalesced live solving, flip left and right, copy and paste,
-// back to T-pose, screen-space picking and the solve guard. Pure data on CozyClay's own Y Bot
+// back to T-pose, screen-space picking and the solve guard. Pure data on Carter Studio's own Y Bot
 // rig JSON; no model needed.
 import assert from "node:assert/strict";
 import { test } from "node:test";

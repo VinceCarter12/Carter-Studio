@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // A stand-in for Google's antigravity-acp that speaks the Agent Client Protocol over stdio, for
 // test/verify-google-antigravity.mjs. FAKE_AGY_MODE picks the behaviour: "text" (answer with text),
-// "tool" (call the first CozyClay tool through the session's MCP server, then wait for
+// "tool" (call the first Carter Studio tool through the session's MCP server, then wait for
 // session/cancel), "expired" (log the binary's browser-login line and never answer authenticate),
 // "quota" (refuse the prompt with RESOURCE_EXHAUSTED). FAKE_AGY_LOG gets one JSON line per request.
 import { appendFileSync } from "node:fs";

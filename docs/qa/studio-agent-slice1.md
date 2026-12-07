@@ -4,11 +4,11 @@ Date: 2026-09-16
 
 Branch: `feat/studio-agent-slice1-verified`
 
-Issue: [#320](https://github.com/NomaDamas/CozyClay/issues/320)
+Issue: [#320](https://github.com/VinceCarter12/Carter-Studio/issues/320)
 
 Scope: the merged slice (#289–#296 via #297–#307, plus #309, #312, #314, #316, #319).
 
-CozyClay 3 note: this is a 2.x record. `test/qa-studio-agent-browser.mjs` was
+Carter Studio 3 note: this is a 2.x record. `test/qa-studio-agent-browser.mjs` was
 removed with ARDY motion generation, so the browser command below no longer runs.
 
 ## Which path each step used
@@ -266,7 +266,7 @@ PASS; `qa-studio-agent-browser: 6/6 cases PASS`. `npm test` (build +
   and the Inspector/Agent switch. Pre-existing Studio chrome — the
   `.live-workspace-handle` span has no CSS rule — not the Agent panel, which lays out
   correctly at that width. Filed as
-  [#321](https://github.com/NomaDamas/CozyClay/issues/321) and deliberately not fixed
+  [#321](https://github.com/VinceCarter12/Carter-Studio/issues/321) and deliberately not fixed
   here to keep this branch to the Agent slice.
 - **The responsive assertions cannot see overlap.** They check scroll width and
   composer bounds, which colliding grid-placed chrome does not violate; that is why
@@ -279,7 +279,7 @@ PASS; `qa-studio-agent-browser: 6/6 cases PASS`. `npm test` (build +
 
 ## Follow-ups
 
-- [#321](https://github.com/NomaDamas/CozyClay/issues/321) — top bar collision at
+- [#321](https://github.com/VinceCarter12/Carter-Studio/issues/321) — top bar collision at
   1100 px, with an overlap assertion so the suite can catch it.
 - Re-run this document's commands against a working `/ardy/health` and a real model
   session to close the model and motion-quality gaps.

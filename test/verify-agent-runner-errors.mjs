@@ -890,7 +890,7 @@ for (const via of ["session", "signal"]) {
 
 // --- provider attribution: the runner's requests carry no pi attribution headers ---
 // pi-agent-core's Agent attributes requests to pi by default (OpenRouter, NVIDIA NIM and OpenCode headers);
-// pi 0.99's runner sent none, and these are CozyClay's requests.
+// pi 0.99's runner sent none, and these are Carter Studio's requests.
 {
 	const seen = [];
 	const fixture = createServer(async (req, res) => {

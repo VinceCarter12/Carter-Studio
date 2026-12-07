@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * cozyclay-mcp — an MCP surface over CozyClay's authoring core.
+ * cozyclay-mcp — an MCP surface over Carter Studio's authoring core.
  *
  * This server owns NO geometry, NO film vocabulary and NO prompt text. Every
  * answer it gives is computed by the same modules the studio renders with,
@@ -82,18 +82,18 @@ const server = new McpServer(
 		// real edit of this scene.
 		maxToolInputElements: 10_000,
 		instructions:
-			"CozyClay previs. Block a 3D scene, place the camera, then read the shot back as film " +
+			"Carter Studio previs. Block a 3D scene, place the camera, then read the shot back as film " +
 			"vocabulary (shot size, angle, lens) and render it into an AI image/video prompt. " +
 			"Call describe_scene first to see the current state. Coordinates are metres: x is right, " +
 			"z is toward the camera's default position, y is height above the floor. Rotations are " +
-			"degrees of yaw. Save with save_project to a .cclayproject file the CozyClay studio opens. " +
+			"degrees of yaw. Save with save_project to a .cclayproject file the Carter Studio studio opens. " +
 			"With an editor connected, studio_commands lists every command it registers and studio_run runs one " +
 			"through the editor's own command bus, answering its receipt.",
 	},
 );
 server.server.setRequestHandler(InitializeRequestSchema, async (request) => {
 	if (request.params.protocolVersion !== LATEST_PROTOCOL_VERSION) {
-		throw new McpError(ErrorCode.InvalidRequest, `CozyClay MCP requires protocol ${LATEST_PROTOCOL_VERSION}.`);
+		throw new McpError(ErrorCode.InvalidRequest, `Carter Studio MCP requires protocol ${LATEST_PROTOCOL_VERSION}.`);
 	}
 	return server.server._oninitialize(request);
 });
@@ -254,7 +254,7 @@ if (httpFlag === -1) {
 			res.writeHead(200, { "content-type": "text/plain; charset=utf-8" });
 			res.end(
 				[
-					"CozyClay MCP server",
+					"Carter Studio MCP server",
 					"",
 					`endpoint  http://127.0.0.1:${port}/mcp`,
 					"transport Streamable HTTP",
@@ -288,6 +288,6 @@ if (httpFlag === -1) {
 
 	http.listen(port, "127.0.0.1", () => {
 		process.send?.({ type: "cozyclay-mcp-http-ready", port });
-		console.log(`CozyClay MCP on http://127.0.0.1:${port}/mcp  (${TOOL_COUNT} tools)`);
+		console.log(`Carter Studio MCP on http://127.0.0.1:${port}/mcp  (${TOOL_COUNT} tools)`);
 	});
 }

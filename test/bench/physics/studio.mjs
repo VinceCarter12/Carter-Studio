@@ -1,4 +1,4 @@
-// Drive one CozyClay Studio for the physics bench: start the dev server with a fresh config home, run a command
+// Drive one Carter Studio Studio for the physics bench: start the dev server with a fresh config home, run a command
 // under tools/qa-browser.mjs (headless Chrome, fresh profile), and, inside that command, reach the page over CDP,
 // open a project document and call `cclay live`. Kept to what check-sets.mjs (PR 1) and the run harness need.
 import { execFileSync, spawn } from "node:child_process";
