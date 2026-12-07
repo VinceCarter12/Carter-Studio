@@ -1,2 +1,4 @@
 # Store text files with LF line endings on every platform.
 * text=auto eol=lf
+# Windows launchers keep CRLF so cmd.exe reads them right
+*.cmd text eol=crlf
