@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "note": "DynamIQ prompt library. Each prompt is sent to the Studio agent, which builds it in the 3D space and on the timeline. Edit this file to add or change prompts; prompts saved in the app live in the browser and can be exported. Frames are at 24 fps.",
+  "groups": [
+    { "id": "iq-reel", "name": "IQ Products Reel (9:16, 25 s)" },
+    { "id": "blocking", "name": "Blocking starters" },
+    { "id": "camera", "name": "Camera moves" }
+  ],
+  "prompts": [
+    {
+      "id": "iq-s1",
+      "group": "iq-reel",
+      "title": "Scene 1 · Walk in, snap, lights on (SAP Business One)",
+      "frames": [0, 96],
+      "text": "Build scene 1 of a 9:16 reel, frames 0 to 96 (4 s). Set: an open plan office about 12 m deep, two rows of desks with chairs facing the camera, a glass door at the back centre, ceiling light panels in rows. Cast: the owner, a woman, taller than everyone else; four staff seated at the desks. Action: the owner enters through the back door, walks down the centre aisle toward camera, stops about 4 m from camera, raises her right hand and snaps at frame 60. Camera: one shot, 24 mm, low (0.9 m high), centred on the aisle, locked off, owner framed on the centre line with her head on the upper third when she stops. Keep her whole face clear of desks and people. Add a cut list entry: SNAP at frame 60."
+    },
+    {
+      "id": "iq-s2",
+      "group": "iq-reel",
+      "title": "Scene 2 · \"More.\" and the clap (IQ Ai)",
+      "frames": [96, 168],
+      "text": "Build scene 2, frames 96 to 168 (3 s). Set: one office desk with a tall pile of papers, two staff seated side by side behind it. Action: the owner walks in from frame left, stops beside the desk, says a line at frame 120 and claps once at frame 132; the two staff look up at her. Camera: 35 mm at eye height, slow push in from a medium wide to a medium shot over the 3 s. Owner's face stays clear of the paper pile."
+    },
+    {
+      "id": "iq-s3",
+      "group": "iq-reel",
+      "title": "Scene 3 · Hallway walk, ceiling camera counts (IQ Vision)",
+      "frames": [168, 240],
+      "text": "Build scene 3, frames 168 to 240 (3 s). Set: a hallway 2.4 m wide and 15 m long, glass rooms on one side, a small ceiling camera mounted halfway down. Cast: the owner walking toward camera; a staff member pushing a cart of boxes the other way. Action: they pass each other near the ceiling camera at frame 205. Camera: 35 mm, chest height, tracking backward in front of the owner at her walking speed, her face on the upper third the whole time. Option B: at frame 200 the camera drops onto the cart and rides it looking up at the ceiling camera."
+    },
+    {
+      "id": "iq-s4",
+      "group": "iq-reel",
+      "title": "Scene 4 · Plain glass wall turns to the team board (IQ Workplace)",
+      "frames": [240, 336],
+      "text": "Build scene 4, frames 240 to 336 (4 s). Set: a meeting room with one long clear glass wall 4 m wide and 2.6 m high facing camera, a doorway on the left. Cast: the owner standing in the doorway (frame within a frame), two staff at the glass. Action: the owner taps the glass at frame 260; the staff step back. Camera: 28 mm, eye height, square on to the glass wall, locked off, the whole wall in frame. Leave the glass plain; the board graphics are added in the edit."
+    },
+    {
+      "id": "iq-s5",
+      "group": "iq-reel",
+      "title": "Scene 5 · The meeting, payroll not ready (IQ People)",
+      "frames": [336, 480],
+      "text": "Build scene 5, frames 336 to 480 (6 s). Set: a boardroom with a long table for eight, a window wall on the right. Cast: the owner at the head of the table, the HR lead standing holding a stack of time cards, five people seated. Action: the HR lead hesitates; the owner looks at her and taps the table at frame 400; the HR lead puts the stack down as a neat row and sits; everyone turns to the owner. Camera: 35 mm, eye height from the far end of the table, slow push in toward the owner over the 6 s. Keep the owner and the HR lead apart so both faces stay clear."
+    },
+    {
+      "id": "iq-s6",
+      "group": "iq-reel",
+      "title": "Scene 6 · Day passes, lights off, end card",
+      "frames": [480, 600],
+      "text": "Build scene 6, frames 480 to 600 (5 s). Reuse the boardroom from scene 5 as a wide shot. Action: the room empties; the owner walks to the door, turns, snaps at frame 560, then leaves. Camera: 24 mm wide from the corner, locked off for the whole shot. Add a cut list entry: SNAP OFF at frame 560 and END CARD from frame 576 to 600."
+    },
+    {
+      "id": "blk-walk-to-camera",
+      "group": "blocking",
+      "title": "Person walks to camera and stops",
+      "text": "Add one character 8 m from the camera. They walk straight toward the camera at a normal pace for 3 s and stop about 3 m away, looking into the lens. Camera: 35 mm, eye height, locked off."
+    },
+    {
+      "id": "blk-two-talk",
+      "group": "blocking",
+      "title": "Two people talking, over the shoulder",
+      "text": "Two characters stand 1.2 m apart facing each other and talk for 4 s with small gestures. Add two shots: an over the shoulder on each, 50 mm, eye height, cutting at the middle frame."
+    },
+    {
+      "id": "blk-meeting",
+      "group": "blocking",
+      "title": "Meeting table for six",
+      "text": "Build a meeting table 3 m long with six chairs and six seated characters, one at the head. Camera: 28 mm from the foot of the table at eye height, the head of the table centred."
+    },
+    {
+      "id": "cam-dolly-in",
+      "group": "camera",
+      "title": "Slow dolly in",
+      "text": "Keep the current scene. Change the current shot camera to a slow dolly straight in toward the main character over the shot, from a medium wide to a medium close up, lens unchanged."
+    },
+    {
+      "id": "cam-orbit",
+      "group": "camera",
+      "title": "Half orbit around the subject",
+      "text": "Keep the current scene. Lay a camera rail that orbits 180 degrees around the main character at 3 m, eye height, over the whole shot, always aimed at the character's head."
+    },
+    {
+      "id": "cam-crane-up",
+      "group": "camera",
+      "title": "Crane up reveal",
+      "text": "Keep the current scene. Start the camera low at 0.5 m close behind a foreground object and crane up to 3 m over the shot, revealing the whole set, aimed at the main character."
+    },
+    {
+      "id": "cam-low-hero",
+      "group": "camera",
+      "title": "Low hero angle",
+      "text": "Keep the current scene. Set the camera 0.6 m high, 2.5 m from the main character, tilted up so their head sits on the upper third, 24 mm, locked off."
+    },
+    {
+      "id": "cam-whip",
+      "group": "camera",
+      "title": "Whip pan to the next beat",
+      "text": "Keep the current scene. In the last 8 frames of the shot, pan the camera 90 degrees fast to the right so the move can join the next shot without a cut."
+    }
+  ]
+}

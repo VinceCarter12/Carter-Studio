@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Carter Studio · logo options A B C</title>
+<style>
+  body { margin: 0; background: #101012; color: #e9e9ec; font: 14px/1.45 Inter, "Segoe UI", system-ui, sans-serif; }
+  .sheet { width: 1080px; margin: 0 auto; padding: 36px 40px 44px; box-sizing: border-box; }
+  h1 { font-size: 22px; margin: 0 0 4px; } .sub { opacity: .6; margin: 0 0 26px; }
+  .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .opt { background: #18181b; border: 1px solid #2a2a2f; border-radius: 14px; padding: 18px; }
+  .opt h2 { font-size: 26px; margin: 0; color: #FF8B3E; } .opt .what { margin: 2px 0 14px; opacity: .75; min-height: 42px; }
+  .big { display: flex; justify-content: center; padding: 14px 0 18px; }
+  .sizes { display: flex; align-items: flex-end; gap: 14px; padding: 10px 12px; background: #0d0d0f; border-radius: 8px; }
+  .sizes span { font-size: 10px; opacity: .55; display: block; text-align: center; margin-top: 3px; }
+  .bar { margin-top: 12px; display: flex; align-items: center; gap: 9px; height: 44px; padding: 0 12px; border-radius: 10px; }
+  .bar.dark { background: #232326; } .bar.light { background: #f4f4f5; color: #18181b; }
+  .word { font-size: 16px; letter-spacing: -.01em; white-space: nowrap; } .word b { font-weight: 700; } .word i { font-style: normal; font-weight: 400; opacity: .8; }
+</style></head>
+<body><div class="sheet">
+<h1>Carter Studio · logo options</h1>
+<p class="sub">Each option is built differently. Big tile, favicon sizes (64, 32, 16 px), and the top bar lockup on dark and light.</p>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- A: one orange stroke C, the white gizmo ring in its centre, on a dark tile -->
+    <symbol id="A" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="#1B1B1E"/>
+      <path d="M45.02 42.93 A17 17 0 1 1 45.02 21.07" fill="none" stroke="#FF8B3E" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="32" cy="32" r="5.2" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
+      <circle cx="32" cy="32" r="1.5" fill="#FFFFFF"/>
+    </symbol>
+    <!-- B: a C drawn as a dotted camera path that ends in the camera, ink on orange -->
+    <symbol id="B" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="#FF8B3E"/>
+      <path d="M44.9 43.4 A17 17 0 1 1 39.5 16.7" fill="none" stroke="#241A0D" stroke-width="5.4" stroke-linecap="round" stroke-dasharray="0 7.6"/>
+      <g transform="translate(46 19) rotate(28)">
+        <rect x="-7" y="-5" width="11" height="10" rx="2.2" fill="#241A0D"/>
+        <path d="M4 -3.2 L9 -5.6 L9 5.6 L4 3.2 Z" fill="#241A0D"/>
+      </g>
+    </symbol>
+    <!-- C: a stage block in three orange tones with the white gizmo ring on its top face -->
+    <symbol id="C" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="#1B1B1E"/>
+      <path d="M32 13 L50 23.4 L32 33.8 L14 23.4 Z" fill="#FFA868"/>
+      <path d="M14 23.4 L32 33.8 L32 54.6 L14 44.2 Z" fill="#FF8B3E"/>
+      <path d="M50 23.4 L32 33.8 L32 54.6 L50 44.2 Z" fill="#F2701F"/>
+      <ellipse cx="32" cy="23.4" rx="7.2" ry="4.15" fill="none" stroke="#FFFFFF" stroke-width="2.3"/>
+      <ellipse cx="32" cy="23.4" rx="1.6" ry="0.95" fill="#FFFFFF"/>
+    </symbol>
+  </defs>
+</svg>
+<div class="row">
+  <section class="opt"><h2>A</h2><p class="what">The C is one orange stroke, and your white gizmo ring sits in its centre. Dark tile, same as the app.</p>
+    <div class="big"><svg width="168" height="168"><use href="#A"/></svg></div>
+    <div class="sizes"><div><svg width="64" height="64"><use href="#A"/></svg><span>64</span></div><div><svg width="32" height="32"><use href="#A"/></svg><span>32</span></div><div><svg width="16" height="16"><use href="#A"/></svg><span>16</span></div></div>
+    <div class="bar dark"><svg width="26" height="26"><use href="#A"/></svg><span class="word"><b>Carter</b> <i>Studio</i></span></div>
+    <div class="bar light"><svg width="26" height="26"><use href="#A"/></svg><span class="word"><b>Carter</b> <i>Studio</i></span></div>
+  </section>
+  <section class="opt"><h2>B</h2><p class="what">The C is a dotted camera path, like the rail in the timeline, ending in the camera. Ink on orange.</p>
+    <div class="big"><svg width="168" height="168"><use href="#B"/></svg></div>
+    <div class="sizes"><div><svg width="64" height="64"><use href="#B"/></svg><span>64</span></div><div><svg width="32" height="32"><use href="#B"/></svg><span>32</span></div><div><svg width="16" height="16"><use href="#B"/></svg><span>16</span></div></div>
+    <div class="bar dark"><svg width="26" height="26"><use href="#B"/></svg><span class="word"><b>Carter</b> <i>Studio</i></span></div>
+    <div class="bar light"><svg width="26" height="26"><use href="#B"/></svg><span class="word"><b>Carter</b> <i>Studio</i></span></div>
+  </section>
+  <section class="opt"><h2>C</h2><p class="what">A stage block, the cube everything starts as, with the white gizmo ring on top. No letter, so the name does the talking.</p>
+    <div class="big"><svg width="168" height="168"><use href="#C"/></svg></div>
+    <div class="sizes"><div><svg width="64" height="64"><use href="#C"/></svg><span>64</span></div><div><svg width="32" height="32"><use href="#C"/></svg><span>32</span></div><div><svg width="16" height="16"><use href="#C"/></svg><span>16</span></div></div>
+    <div class="bar dark"><svg width="26" height="26"><use href="#C"/></svg><span class="word"><b>Carter</b> <i>Studio</i></span></div>
+    <div class="bar light"><svg width="26" height="26"><use href="#C"/></svg><span class="word"><b>Carter</b> <i>Studio</i></span></div>
+  </section>
+</div>
+</div></body></html>

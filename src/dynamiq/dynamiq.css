@@ -1,0 +1,88 @@
+/* DynamIQ additions: notes lane, note card, prompt library, shortcuts card. */
+:root { --dq-accent: #ff8b3e; --dq-accent-ink: #241a0d; }
+
+.tl-lane.dq-notes-lane { cursor: copy; }
+.dq-notes { position: absolute; inset: 0; pointer-events: none; }
+.dq-note-marker {
+	position: absolute; top: 4px; bottom: 4px; width: 2px; margin-left: -1px; padding: 0; border: 0;
+	background: var(--dq-accent); pointer-events: auto; cursor: pointer;
+}
+.dq-note-marker::before { content: ""; position: absolute; top: -2px; left: -5px; width: 12px; height: 12px; border-radius: 3px 3px 3px 0; background: var(--dq-accent); }
+.dq-note-flag {
+	position: absolute; top: -1px; left: 9px; max-width: 120px; padding: 1px 5px; border-radius: 4px;
+	font-size: 10px; line-height: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+	background: var(--dq-accent); color: var(--dq-accent-ink); font-weight: 600;
+}
+.dq-note-marker.done, .dq-note-marker.done::before, .dq-note-marker.done .dq-note-flag { background: #6b6f76; color: #f2f2f2; }
+.dq-note-marker.claude, .dq-note-marker.claude::before, .dq-note-marker.claude .dq-note-flag { background: #c9a2ff; color: #1b1030; }
+.dq-note-marker.open { box-shadow: 0 0 0 2px #fff; }
+
+.dq-notes-label { gap: 3px; align-items: center; }
+.tl-track-chip.dq-chip { background: color-mix(in srgb, var(--dq-accent) 22%, transparent); color: var(--dq-accent); }
+.dq-icon {
+	display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; padding: 0;
+	border: 0; border-radius: 4px; background: transparent; color: inherit; cursor: pointer; opacity: .8;
+}
+.dq-icon:hover:not(:disabled) { background: rgba(127,127,127,.2); opacity: 1; }
+.dq-icon:disabled { opacity: .3; cursor: default; }
+
+.dq-note-card {
+	position: fixed; z-index: 1000; width: 300px; padding: 10px; border-radius: 10px;
+	background: var(--surface-raised, #1e1e21); color: var(--text-1, #e4e4e7);
+	border: 1px solid rgba(127,127,127,.35); box-shadow: 0 12px 32px rgba(0,0,0,.45); font-size: 12px;
+}
+.dq-note-card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.dq-note-card-head span { opacity: .65; flex: 1; }
+.dq-note-card textarea {
+	width: 100%; min-height: 92px; resize: vertical; box-sizing: border-box; padding: 7px 8px; border-radius: 6px;
+	border: 1px solid rgba(127,127,127,.35); background: var(--surface-panel, #151517); color: inherit; font: inherit; line-height: 1.4;
+}
+.dq-note-card-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.dq-btn {
+	display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; border-radius: 6px; cursor: pointer; font: inherit; font-size: 11px;
+	border: 1px solid rgba(127,127,127,.35); background: transparent; color: inherit;
+}
+.dq-btn:hover { background: rgba(127,127,127,.18); }
+.dq-btn.primary { background: var(--dq-accent); border-color: var(--dq-accent); color: var(--dq-accent-ink); font-weight: 600; }
+.dq-btn.on { background: #3a7d44; border-color: #3a7d44; color: #fff; }
+.dq-btn.danger:hover { background: #8a2b2b; border-color: #8a2b2b; color: #fff; }
+
+/* Prompts tab in the bottom dock */
+.dq-prompts { position: absolute; inset: 0; z-index: 6; background: inherit; display: flex; flex-direction: column; gap: 8px; padding: 9px 16px 12px; overflow: hidden; color: var(--text-1, #e4e4e7); font-size: 12px; }
+.dq-prompts-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-height: 30px; padding: 1px 0 0 calc(4px + var(--dock-tabs-w, 252px) + 16px); }
+.dq-prompts-groups { display: flex; gap: 4px; flex-wrap: wrap; flex: 1; }
+.dq-prompts-groups .dq-btn.on { background: var(--surface-active, #2c2c31); border-color: var(--dq-accent); color: inherit; }
+.dq-prompts-search, .dq-prompt-editor input { padding: 5px 8px; border-radius: 6px; border: 1px solid rgba(127,127,127,.35); background: var(--surface-panel, #151517); color: inherit; font: inherit; }
+.dq-prompts-search { width: 200px; }
+.dq-prompts-status { font-size: 11px; opacity: .7; }
+.dq-prompts-list { flex: 1; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 8px; align-content: start; }
+.dq-prompts-empty { opacity: .6; padding: 12px 0; }
+.dq-prompt { padding: 9px 10px; border-radius: 8px; border: 1px solid rgba(127,127,127,.28); background: var(--surface-raised, #1e1e21); display: flex; flex-direction: column; min-width: 0; }
+.dq-prompt.claude { border-color: #8b7cf6; }
+.dq-prompt header { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.dq-prompt header strong { font-size: 12px; }
+.dq-prompt-frames { font-size: 10.5px; opacity: .6; }
+.dq-prompt p { margin: 5px 0 0; opacity: .78; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.dq-prompt-editor { display: flex; flex-direction: column; gap: 6px; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--dq-accent); background: var(--surface-raised, #1e1e21); }
+.dq-prompt-editor textarea { min-height: 70px; resize: vertical; padding: 6px 8px; border-radius: 6px; border: 1px solid rgba(127,127,127,.35); background: var(--surface-panel, #151517); color: inherit; font: inherit; line-height: 1.4; }
+.dq-prompt-row { display: flex; align-items: center; gap: 8px; }
+.dq-prompt-row input { width: 64px; margin-left: 4px; }
+.dq-btn:disabled { opacity: .45; cursor: default; }
+/* The Prompts tab has no shot card, like Assets: hide the shot preview and make the dock glass whole. */
+.app[data-dock-tab="prompts"]:not([data-embed-mode]) .vp-shot-preview,
+.app[data-dock-tab="prompts"]:not([data-embed-mode]) .shell-camera-splitter { display: none !important; }
+.app[data-dock-tab="prompts"]:not([data-embed-mode]) .workspace::after { --shell-shot-w: 0px; --shell-shot-h: 0px; }
+.app[data-shell="glass"][data-dock-tab="prompts"]:not([data-embed-mode]) .studio-dock-slot::before { -webkit-mask-size: 100% 100%, 0 0; mask-size: 100% 100%, 0 0; }
+/* Free move switch and Shortcuts card, bottom left of the 3D view */
+.dq-move-help { position: absolute; z-index: 20; left: calc(var(--shell-center-left, 300px) + 12px); bottom: calc(var(--shell-center-bottom, 280px) + 12px); display: flex; flex-direction: column; align-items: flex-start; gap: 6px; color: var(--text-1, #e4e4e7); font-size: 12px; pointer-events: none; }
+.dq-move-help > * { pointer-events: auto; }
+.dq-move-bar { display: flex; gap: 6px; }
+.dq-move-bar .dq-btn { background: var(--surface-raised, #1e1e21); box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.dq-move-bar .dq-btn.primary { background: var(--dq-accent); }
+.dq-move-card { width: 330px; padding: 10px 12px; border-radius: 10px; background: var(--surface-raised, #1e1e21); border: 1px solid rgba(127,127,127,.35); box-shadow: 0 12px 32px rgba(0,0,0,.4); }
+.dq-move-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.dq-move-card table { width: 100%; border-collapse: collapse; }
+.dq-move-card td { padding: 3px 0; vertical-align: top; }
+.dq-move-card td:first-child { width: 48%; padding-right: 8px; }
+.dq-move-card kbd { font: inherit; font-size: 11px; padding: 1px 6px; border-radius: 4px; border: 1px solid rgba(127,127,127,.45); background: var(--surface-panel, #151517); white-space: nowrap; }
+.dq-move-card p { margin: 8px 0 0; font-size: 11px; opacity: .7; line-height: 1.4; }

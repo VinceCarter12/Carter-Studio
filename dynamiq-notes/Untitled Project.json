@@ -1,0 +1,18 @@
+{
+	"project": "Untitled Project",
+	"scenes": {
+		"scene-mxcn0pft-3": {
+			"name": "SCENE 01",
+			"fps": 24,
+			"frameCount": 360,
+			"notes": []
+		},
+		"scene-mxcncyu9-3": {
+			"name": "SCENE 01",
+			"fps": 24,
+			"frameCount": 360,
+			"notes": []
+		}
+	},
+	"updatedAt": "2026-12-07T02:46:31.838Z"
+}
